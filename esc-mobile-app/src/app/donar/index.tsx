@@ -16,6 +16,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../../components/app-text';
 import { BackHeader } from '../../components/back-header';
 import { Button } from '../../components/button';
+import { SelectorFrecuencia } from '../../components/selector-frecuencia';
+import {
+  FRECUENCIA_POR_DEFECTO,
+  sufijoFrecuencia,
+  type Frecuencia,
+} from '../../lib/frecuencia-donacion';
 import {
   formatearEntrada,
   formatearPesos,
@@ -35,6 +41,7 @@ export default function DonarScreen() {
   const [otro, setOtro] = useState('');
   const [enfocado, setEnfocado] = useState(false);
   const [error, setError] = useState<ErrorMonto | null>(null);
+  const [frecuencia, setFrecuencia] = useState<Frecuencia>(FRECUENCIA_POR_DEFECTO);
 
   useEffect(() => {
     const mostrar = Keyboard.addListener('keyboardDidShow', () => {
@@ -79,13 +86,18 @@ export default function DonarScreen() {
     }
   };
 
+  const elegirFrecuencia = (valor: Frecuencia) => {
+    setFrecuencia(valor);
+    otroRef.current?.blur();
+  };
+
   const continuar = () => {
     const problema = validarMonto(monto);
     if (problema) {
       setError(problema);
       return;
     }
-    router.push({ pathname: '/donar/pago', params: { monto: String(monto) } });
+    router.push({ pathname: '/donar/pago', params: { monto: String(monto), frecuencia } });
   };
 
   return (
@@ -176,8 +188,15 @@ export default function DonarScreen() {
             ) : null}
           </View>
 
+          <AppText style={styles.subtitulo}>¿Cada cuánto quieres donar?</AppText>
+          <SelectorFrecuencia valor={frecuencia} onCambiar={elegirFrecuencia} />
+
           <Button
-            title={monto && !error ? `Continuar con ${formatearPesos(monto)}` : 'Continuar'}
+            title={
+              monto && !error
+                ? `Continuar con ${formatearPesos(monto)}${sufijoFrecuencia(frecuencia)}`
+                : 'Continuar'
+            }
             onPress={continuar}
             style={styles.boton}
           />

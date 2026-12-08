@@ -61,6 +61,35 @@
           "color": "#A11E21",
           "defaultChannel": "general"
         }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "EscuelaPequeno",
+              "label": "Escuela · pequeño",
+              "description": "Logo e imagen del día de la Escuela de los Sagrados Corazones.",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "none",
+              "previewImage": "./assets/widget/pequeno.png"
+            },
+            {
+              "name": "EscuelaMediano",
+              "label": "Escuela · mediano",
+              "description": "Logo e imagen del día de la Escuela de los Sagrados Corazones.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "none",
+              "previewImage": "./assets/widget/mediano.png"
+            }
+          ]
+        }
       ]
     ],
     "experiments": {
