@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { colors, radius } from '../theme';
 import { Skeleton } from './skeleton';
 
 type Props = {
@@ -9,19 +9,22 @@ type Props = {
 export function PublicacionSkeleton({ conImagen = false }: Props) {
   return (
     <View style={styles.publicacion}>
-      <Skeleton width={43} height={43} radius={22} />
-      <View style={styles.cuerpo}>
-        <Skeleton width="62%" height={12} />
-        <View style={styles.lineas}>
-          <Skeleton height={12} />
-          <Skeleton width="88%" height={12} />
-          <Skeleton width="54%" height={12} />
+      <View style={styles.encabezado}>
+        <Skeleton width={36} height={36} radius={18} />
+        <View style={styles.meta}>
+          <Skeleton width="62%" height={12} />
+          <Skeleton width="28%" height={10} />
         </View>
-        {conImagen && <Skeleton radius={16} style={styles.imagen} />}
-        <View style={styles.contadores}>
-          <Skeleton width={34} height={14} radius={7} />
-          <Skeleton width={34} height={14} radius={7} />
-        </View>
+      </View>
+      <View style={styles.lineas}>
+        <Skeleton height={12} />
+        <Skeleton width="88%" height={12} />
+        <Skeleton width="54%" height={12} />
+      </View>
+      {conImagen && <Skeleton radius={16} style={styles.imagen} />}
+      <View style={styles.contadores}>
+        <Skeleton width={34} height={14} radius={7} />
+        <Skeleton width={34} height={14} radius={7} />
       </View>
     </View>
   );
@@ -49,19 +52,23 @@ export function ListaPublicacionesSkeleton({ cantidad = 3, etiqueta }: ListaProp
 
 const styles = StyleSheet.create({
   publicacion: {
-    flexDirection: 'row',
-    gap: 11,
-    paddingTop: 15,
-    paddingBottom: 13,
-    paddingHorizontal: 17,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    backgroundColor: colors.white,
-  },
-  cuerpo: {
-    flex: 1,
+    marginHorizontal: 20,
+    marginBottom: 14,
+    padding: 16,
     gap: 12,
-    paddingTop: 2,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  encabezado: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  meta: {
+    flex: 1,
+    gap: 6,
   },
   lineas: {
     gap: 8,
@@ -71,6 +78,6 @@ const styles = StyleSheet.create({
   },
   contadores: {
     flexDirection: 'row',
-    gap: 28,
+    gap: 20,
   },
 });

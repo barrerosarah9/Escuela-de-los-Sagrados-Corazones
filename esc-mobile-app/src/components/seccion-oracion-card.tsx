@@ -18,11 +18,11 @@ type Props = {
 const FONDOS: Record<TonoSeccion, string> = {
   amarillo: colors.accent,
   rojo: colors.primary,
-  azul: colors.sky,
+  azul: colors.blue,
 };
 
 export function SeccionOracionCard({ icono, etiqueta, titulo, descripcion, tono, onPress }: Props) {
-  const oscuro = tono === 'rojo';
+  const oscuro = tono !== 'amarillo';
   const colorTexto = oscuro ? colors.white : colors.text;
 
   return (
@@ -45,7 +45,9 @@ export function SeccionOracionCard({ icono, etiqueta, titulo, descripcion, tono,
         <AppText style={[styles.titulo, { color: colorTexto }]} numberOfLines={1}>
           {titulo}
         </AppText>
-        <AppText style={[styles.descripcion, { color: colorTexto }]}>{descripcion}</AppText>
+        <AppText style={[styles.descripcion, { color: colorTexto }]} numberOfLines={3}>
+          {descripcion}
+        </AppText>
       </View>
       <Ionicons name="chevron-forward" size={24} color={colorTexto} />
     </Pressable>
@@ -78,9 +80,9 @@ const styles = StyleSheet.create({
       '0px 0px 0px 24px rgba(255, 255, 255, 0.08), 0px 0px 0px 48px rgba(255, 255, 255, 0.045)',
   },
   anillosDorados: {
-    borderColor: 'rgba(224, 188, 88, 0.28)',
+    borderColor: 'rgba(233, 196, 106, 0.3)',
     boxShadow:
-      '0px 0px 0px 24px rgba(224, 188, 88, 0.055), 0px 0px 0px 48px rgba(224, 188, 88, 0.03)',
+      '0px 0px 0px 24px rgba(233, 196, 106, 0.07), 0px 0px 0px 48px rgba(233, 196, 106, 0.04)',
   },
   icono: {
     width: 49,
@@ -102,7 +104,7 @@ const styles = StyleSheet.create({
     fontSize: 9,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
-    opacity: 0.7,
+    opacity: 0.8,
   },
   titulo: {
     fontFamily: fonts.serif,
@@ -114,6 +116,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sans,
     fontSize: 12,
     lineHeight: 17,
-    opacity: 0.75,
+    opacity: 0.85,
   },
 });

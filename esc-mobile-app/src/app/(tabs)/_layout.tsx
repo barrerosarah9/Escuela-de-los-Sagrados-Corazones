@@ -1,6 +1,9 @@
 import { Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 import { TabIcon } from '../../components/tab-icon';
 import { colors, fonts } from '../../theme';
+
+const esIos = Platform.OS === 'ios';
 
 export default function TabsLayout() {
   return (
@@ -8,15 +11,22 @@ export default function TabsLayout() {
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.tabInactive,
-        tabBarLabelStyle: { fontFamily: fonts.sansSemiBold, fontSize: 10 },
+        tabBarLabelStyle: {
+          fontFamily: fonts.sansSemiBold,
+          fontSize: 12,
+          marginTop: esIos ? 2 : 0,
+        },
+        tabBarItemStyle: esIos ? { paddingTop: 6 } : undefined,
         tabBarStyle: {
-          backgroundColor: colors.background,
+          backgroundColor: colors.tabBar,
           borderTopColor: colors.border,
+          borderTopWidth: 1,
         },
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
         headerTitleStyle: { fontFamily: fonts.serif, fontSize: 22 },
         headerShadowVisible: false,
+        sceneStyle: { backgroundColor: colors.background },
       }}
     >
       <Tabs.Screen
