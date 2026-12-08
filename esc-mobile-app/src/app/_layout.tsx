@@ -71,7 +71,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="detalle-oracion" />
         <Stack.Screen name="visor-pdf" />
         <Stack.Screen name="donar/index" />
-        <Stack.Screen name="donar/pago" />
+        <Stack.Screen name="donar/resultado" options={{ gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!session} redirectTo="/">
         <Stack.Screen name="(auth)" />
