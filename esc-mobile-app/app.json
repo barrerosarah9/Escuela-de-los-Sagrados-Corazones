@@ -69,24 +69,26 @@
             {
               "name": "EscuelaPequeno",
               "label": "Escuela · pequeño",
-              "description": "Logo e imagen del día de la Escuela de los Sagrados Corazones.",
+              "description": "Imagen del día de la Escuela de los Sagrados Corazones.",
               "minWidth": "110dp",
               "minHeight": "110dp",
               "targetCellWidth": 2,
               "targetCellHeight": 2,
               "resizeMode": "none",
-              "previewImage": "./assets/widget/pequeno.png"
+              "previewImage": "./assets/widget/pequeno.png",
+              "updatePeriodMillis": 3600000
             },
             {
               "name": "EscuelaMediano",
               "label": "Escuela · mediano",
-              "description": "Logo e imagen del día de la Escuela de los Sagrados Corazones.",
+              "description": "Imagen del día de la Escuela de los Sagrados Corazones.",
               "minWidth": "250dp",
               "minHeight": "110dp",
               "targetCellWidth": 4,
               "targetCellHeight": 2,
               "resizeMode": "none",
-              "previewImage": "./assets/widget/mediano.png"
+              "previewImage": "./assets/widget/mediano.png",
+              "updatePeriodMillis": 3600000
             }
           ]
         }
