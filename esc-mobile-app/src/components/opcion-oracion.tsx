@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 
 export type TonoOpcion = 'amarillo' | 'rojo' | 'azul' | 'tinta';
@@ -20,14 +20,14 @@ type Props = {
 const FONDOS_ICONO: Record<TonoOpcion, string> = {
   amarillo: colors.accentLight,
   rojo: colors.primarySoft,
-  azul: colors.skyLight,
-  tinta: colors.surface,
+  azul: colors.blueLight,
+  tinta: colors.surfaceMuted,
 };
 
 const COLORES_ICONO: Record<TonoOpcion, string> = {
-  amarillo: '#9A7414',
+  amarillo: colors.goldDark,
   rojo: colors.primary,
-  azul: colors.link,
+  azul: colors.blue,
   tinta: colors.text,
 };
 
@@ -41,6 +41,8 @@ export function OpcionOracion({
   habilitada = true,
   onPress,
 }: Props) {
+  const destacada = Boolean(insignia) && habilitada;
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -50,20 +52,20 @@ export function OpcionOracion({
       onPress={onPress}
       style={({ pressed }) => [
         styles.opcion,
-        insignia && habilitada && styles.destacada,
+        destacada && styles.destacada,
         !habilitada && styles.bloqueada,
         pressed && styles.presionada,
       ]}
     >
       {numero ? (
-        <View style={[styles.numero, habilitada && insignia && styles.numeroActivo]}>
-          <AppText style={[styles.numeroTexto, habilitada && insignia && styles.numeroTextoActivo]}>
+        <View style={[styles.tile, destacada ? styles.numeroActivo : styles.numero]}>
+          <AppText style={[styles.numeroTexto, destacada && styles.numeroTextoActivo]}>
             {numero}
           </AppText>
         </View>
       ) : (
-        <View style={[styles.icono, { backgroundColor: FONDOS_ICONO[tono] }]}>
-          {icono ? <Ionicons name={icono} size={21} color={COLORES_ICONO[tono]} /> : null}
+        <View style={[styles.tile, { backgroundColor: FONDOS_ICONO[tono] }]}>
+          {icono ? <Ionicons name={icono} size={20} color={COLORES_ICONO[tono]} /> : null}
         </View>
       )}
       <View style={styles.textos}>
@@ -74,14 +76,14 @@ export function OpcionOracion({
           {descripcion}
         </AppText>
       </View>
-      {insignia && habilitada ? (
+      {destacada ? (
         <View style={styles.insignia}>
           <AppText style={styles.insigniaTexto}>{insignia}</AppText>
         </View>
       ) : habilitada ? (
         <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
       ) : (
-        <Ionicons name="lock-closed-outline" size={18} color={colors.tabInactive} />
+        <Ionicons name="lock-closed-outline" size={18} color={colors.textSecondary} />
       )}
     </Pressable>
   );
@@ -89,57 +91,50 @@ export function OpcionOracion({
 
 const styles = StyleSheet.create({
   opcion: {
-    minHeight: 72,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    minHeight: 64,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    borderRadius: 20,
+    gap: 12,
+    borderRadius: radius.row,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   destacada: {
-    borderColor: colors.primary,
-    backgroundColor: 'rgba(161, 30, 33, 0.04)',
+    borderWidth: 1.5,
+    borderColor: colors.blue,
+    backgroundColor: colors.blueLight,
   },
   bloqueada: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
     borderColor: 'transparent',
     opacity: 0.75,
   },
   presionada: {
     transform: [{ scale: 0.98 }],
   },
-  icono: {
-    width: 42,
-    height: 42,
-    borderRadius: 14,
+  tile: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.tile,
     alignItems: 'center',
     justifyContent: 'center',
   },
   numero: {
-    width: 42,
-    height: 42,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.white,
-    borderWidth: 1,
-    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
   },
   numeroActivo: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
+    backgroundColor: colors.white,
   },
   numeroTexto: {
     fontFamily: fonts.sansBold,
-    fontSize: 14,
+    fontSize: 15,
     color: colors.textSecondary,
   },
   numeroTextoActivo: {
-    color: colors.white,
+    color: colors.blue,
   },
   textos: {
     flex: 1,
@@ -158,15 +153,15 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   insignia: {
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: colors.primary,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: radius.badge,
+    backgroundColor: colors.blue,
   },
   insigniaTexto: {
-    fontFamily: fonts.sansBold,
-    fontSize: 9,
-    letterSpacing: 1,
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 11,
+    letterSpacing: 0.3,
     color: colors.white,
   },
 });

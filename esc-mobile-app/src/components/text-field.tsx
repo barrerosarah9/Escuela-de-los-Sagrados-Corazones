@@ -31,7 +31,7 @@ export function TextField({
 
   return (
     <View style={styles.field}>
-      <AppText variant="label">{label}</AppText>
+      <AppText style={styles.label}>{label}</AppText>
       <View>
         <TextInput
           ref={ref}
@@ -58,10 +58,8 @@ export function TextField({
       </View>
       {error ? (
         <View style={styles.errorRow}>
-          <Ionicons name="alert-circle-outline" size={12} color={colors.primary} />
-          <AppText variant="caption" color={colors.primary}>
-            {error}
-          </AppText>
+          <Ionicons name="alert-circle-outline" size={14} color={colors.primary} />
+          <AppText style={styles.errorText}>{error}</AppText>
         </View>
       ) : null}
     </View>
@@ -70,33 +68,38 @@ export function TextField({
 
 const styles = StyleSheet.create({
   field: {
-    gap: 7,
+    gap: 6,
+  },
+  label: {
+    fontFamily: fonts.sansMedium,
+    fontSize: 14,
+    color: colors.text,
   },
   input: {
     height: 54,
     paddingHorizontal: 16,
     borderRadius: radius.input,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     backgroundColor: colors.white,
     color: colors.text,
     fontFamily: fonts.sans,
-    fontSize: 15,
+    fontSize: 16,
   },
   inputWithAccessory: {
-    paddingRight: 48,
+    paddingRight: 52,
   },
   inputFocused: {
-    borderColor: colors.sky,
+    borderColor: colors.blue,
     borderWidth: 1.5,
   },
   inputError: {
     borderColor: colors.primary,
-    backgroundColor: colors.errorSoft,
+    borderWidth: 1.5,
   },
   accessory: {
     position: 'absolute',
-    right: 9,
+    right: 7,
     top: 7,
     width: 40,
     height: 40,
@@ -106,6 +109,13 @@ const styles = StyleSheet.create({
   errorRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
+  },
+  errorText: {
+    flexShrink: 1,
+    fontFamily: fonts.sans,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.primary,
   },
 });

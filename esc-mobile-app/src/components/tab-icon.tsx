@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { type ColorValue, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { colors, radius } from '../theme';
 
 type Props = {
   name: ComponentProps<typeof Ionicons>['name'];
@@ -21,9 +21,9 @@ export function TabIcon({ name, color, focused }: Props) {
 
 const styles = StyleSheet.create({
   pill: {
-    width: 38,
-    height: 32,
-    borderRadius: 13,
+    width: 56,
+    height: 30,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },

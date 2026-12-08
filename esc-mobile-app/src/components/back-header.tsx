@@ -1,13 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { colors, radius } from '../theme';
 
 type Props = {
   onBack?: () => void;
+  derecha?: ReactNode;
 };
 
-export function BackHeader({ onBack }: Props) {
+export function BackHeader({ onBack, derecha }: Props) {
   const handleBack = () => {
     if (onBack) {
       onBack();
@@ -25,31 +27,33 @@ export function BackHeader({ onBack }: Props) {
         onPress={handleBack}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
-        <Ionicons name="arrow-back" size={20} color={colors.text} />
+        <Ionicons name="chevron-back" size={22} color={colors.text} />
       </Pressable>
+      {derecha ? <View>{derecha}</View> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    minHeight: 52,
-    paddingHorizontal: 18,
+    minHeight: 60,
+    paddingHorizontal: 20,
     paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
   },
   button: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: radius.iconButton,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: 'rgba(255, 255, 255, 0.65)',
+    backgroundColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pressed: {
-    transform: [{ scale: 0.96 }],
+    backgroundColor: colors.surfaceMuted,
   },
 });
