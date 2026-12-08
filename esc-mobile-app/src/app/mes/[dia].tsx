@@ -7,6 +7,7 @@ import { BackHeader } from '../../components/back-header';
 import { EstadoError } from '../../components/estado-error';
 import { EstadoVacio } from '../../components/estado-vacio';
 import { ListaCarga } from '../../components/lista-carga';
+import { Logo } from '../../components/logo';
 import { OpcionOracion } from '../../components/opcion-oracion';
 import {
   numeroDeVariante,
@@ -95,7 +96,7 @@ export default function OracionDelMesScreen() {
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       {oficio ? (
         <ScrollView contentContainerStyle={styles.contenido}>
           <View style={styles.encabezado}>
@@ -130,8 +131,8 @@ const styles = StyleSheet.create({
   },
   encabezado: {
     gap: 8,
-    paddingHorizontal: 24,
-    paddingTop: 8,
+    paddingHorizontal: 20,
+    paddingTop: 4,
   },
   grupos: {
     gap: 26,
@@ -139,10 +140,9 @@ const styles = StyleSheet.create({
   },
   grupo: {
     gap: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 20,
   },
   encabezadoGrupo: {
     gap: 4,
-    paddingHorizontal: 10,
   },
 });

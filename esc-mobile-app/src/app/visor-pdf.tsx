@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { AppText } from '../components/app-text';
@@ -124,23 +124,14 @@ export default function VisorPdfScreen() {
       {carga.datos && !fallo ? (
         <View style={styles.barra}>
           {mensajeAviso ? (
-            <FormAlert
-              icon={aviso === 'guardado' ? 'checkmark-circle-outline' : 'alert-circle-outline'}
-              message={mensajeAviso}
-            />
+            <FormAlert tono={aviso === 'guardado' ? 'exito' : 'error'} message={mensajeAviso} />
           ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ busy: descargando, disabled: descargando }}
+          <Button
+            title={descargando ? 'Descargando…' : 'Descargar'}
+            icon={<Ionicons name="download-outline" size={20} color={colors.white} />}
             disabled={descargando}
             onPress={() => void descargar()}
-            style={({ pressed }) => [styles.descargar, pressed && styles.presionado]}
-          >
-            <Ionicons name="download-outline" size={20} color={colors.white} />
-            <AppText style={styles.descargarTexto}>
-              {descargando ? 'Descargando…' : 'Descargar'}
-            </AppText>
-          </Pressable>
+          />
         </View>
       ) : null}
     </SafeAreaView>
@@ -154,22 +145,22 @@ const styles = StyleSheet.create({
   },
   titulo: {
     gap: 4,
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingBottom: 12,
   },
   nombre: {
     fontFamily: fonts.serif,
     fontSize: 24,
-    lineHeight: 27,
+    lineHeight: 28,
     color: colors.text,
   },
   visor: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   webview: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   cargando: {
     position: 'absolute',
@@ -180,31 +171,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   barra: {
     gap: 10,
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingTop: 12,
     paddingBottom: 8,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-  },
-  descargar: {
-    minHeight: 50,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderRadius: 17,
-    backgroundColor: colors.primary,
-  },
-  presionado: {
-    transform: [{ scale: 0.98 }],
-  },
-  descargarTexto: {
-    fontFamily: fonts.sansBold,
-    fontSize: 15,
-    color: colors.white,
+    backgroundColor: colors.background,
   },
 });
