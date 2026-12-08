@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
+import { EncabezadoPestana } from '../../components/encabezado-pestana';
 import { TabIcon } from '../../components/tab-icon';
 import { colors, fonts } from '../../theme';
 
@@ -9,6 +10,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
+        header: ({ options }) => <EncabezadoPestana titulo={options.title ?? ''} />,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.tabInactive,
         tabBarLabelStyle: {
@@ -22,10 +24,6 @@ export default function TabsLayout() {
           borderTopColor: colors.border,
           borderTopWidth: 1,
         },
-        headerStyle: { backgroundColor: colors.background },
-        headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.serif, fontSize: 22 },
-        headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
@@ -33,6 +31,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Inicio',
+          header: () => <EncabezadoPestana titulo="Inicio" marca />,
           tabBarIcon: ({ color, focused }) => (
             <TabIcon name={focused ? 'home' : 'home-outline'} color={color} focused={focused} />
           ),

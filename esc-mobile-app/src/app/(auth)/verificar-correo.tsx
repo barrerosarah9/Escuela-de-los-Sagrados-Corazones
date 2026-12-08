@@ -8,6 +8,7 @@ import { AppText } from '../../components/app-text';
 import { BackHeader } from '../../components/back-header';
 import { Button } from '../../components/button';
 import { FormAlert } from '../../components/form-alert';
+import { Logo } from '../../components/logo';
 import { TextField } from '../../components/text-field';
 import { supabase } from '../../lib/supabase';
 import { colors, fonts, spacing } from '../../theme';
@@ -114,13 +115,18 @@ export default function VerificarCorreoScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.icon}>
-            <Ionicons name="mail-outline" size={32} color="#315F7E" />
+          <View style={styles.marca}>
+            <Logo tamano={96} />
+            <View style={styles.icon}>
+              <Ionicons name="mail-outline" size={28} color={colors.blue} />
+            </View>
           </View>
           <AppText variant="eyebrow" style={styles.centered}>
             Un paso más
           </AppText>
-          <AppText style={styles.title}>Revisa tu correo</AppText>
+          <AppText style={styles.title} accessibilityRole="header">
+            Revisa tu correo
+          </AppText>
           <AppText style={styles.description}>
             Enviamos un código de {LONGITUD_CODIGO} dígitos a{' '}
             <AppText style={styles.email}>{correo}</AppText>. Escríbelo aquí para activar tu cuenta.
@@ -147,14 +153,9 @@ export default function VerificarCorreoScreen() {
 
             {aviso ? (
               <FormAlert
+                tono={aviso === 'reenviado' ? 'exito' : 'error'}
                 message={MENSAJES_AVISO[aviso]}
-                icon={
-                  aviso === 'reenviado'
-                    ? 'checkmark-circle-outline'
-                    : aviso === 'sin-conexion'
-                      ? 'cloud-offline-outline'
-                      : 'alert-circle-outline'
-                }
+                icon={aviso === 'sin-conexion' ? 'cloud-offline-outline' : undefined}
               />
             ) : null}
 
@@ -166,9 +167,10 @@ export default function VerificarCorreoScreen() {
               onPress={reenviar}
             />
 
-            <AppText variant="caption" style={styles.centered}>
-              Si no lo ves, revisa la carpeta de spam o correo no deseado.
-            </AppText>
+            <FormAlert
+              tono="info"
+              message="Si no lo ves, revisa la carpeta de spam o correo no deseado."
+            />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -190,16 +192,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.xxl,
   },
+  marca: {
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: spacing.lg,
+  },
   icon: {
-    width: 74,
-    height: 74,
-    borderRadius: 37,
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
+    width: 56,
+    height: 56,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.skyLight,
-    boxShadow: '0px 0px 0px 10px rgba(135, 180, 214, 0.1)',
+    backgroundColor: colors.blueLight,
   },
   centered: {
     textAlign: 'center',
@@ -207,25 +211,26 @@ const styles = StyleSheet.create({
   title: {
     marginVertical: spacing.md,
     fontFamily: fonts.serif,
-    fontSize: 38,
-    lineHeight: 40,
-    letterSpacing: -1.3,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.8,
     textAlign: 'center',
+    color: colors.text,
   },
   description: {
-    fontSize: 13,
-    lineHeight: 21,
+    fontSize: 15,
+    lineHeight: 22,
     color: colors.textSecondary,
     textAlign: 'center',
   },
   email: {
     fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontSize: 15,
     color: colors.text,
   },
   form: {
     marginTop: 28,
-    gap: 17,
+    gap: 16,
   },
   codeInput: {
     textAlign: 'center',

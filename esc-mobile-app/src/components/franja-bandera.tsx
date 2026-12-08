@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../theme';
 
 export function FranjaBandera() {
@@ -15,6 +16,16 @@ export function FranjaBandera() {
   );
 }
 
+export function FranjaSuperior() {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <View style={[styles.superior, { top: insets.top }]}>
+      <FranjaBandera />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   franja: {
     height: 6,
@@ -25,5 +36,13 @@ const styles = StyleSheet.create({
   },
   franjaSimple: {
     flex: 1,
+  },
+  superior: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    zIndex: 10,
+    elevation: 10,
+    pointerEvents: 'none',
   },
 });

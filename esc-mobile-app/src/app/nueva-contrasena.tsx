@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { isAuthApiError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -15,11 +15,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../components/app-text';
 import { Button } from '../components/button';
 import { FormAlert } from '../components/form-alert';
+import { Logo } from '../components/logo';
 import { PasswordField } from '../components/password-field';
 import { supabase } from '../lib/supabase';
 import { colors, fonts, spacing } from '../theme';
 
-const AZUL_ICONO = '#315F7E';
 const CONTRASENA_SEGURA = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
 type Estado = 'validando' | 'formulario' | 'vencido';
@@ -48,6 +48,17 @@ function validar(contrasena: string, confirmacion: string): Errores {
     errores.confirmacion = 'Las contraseñas no coinciden.';
   }
   return errores;
+}
+
+function Marca({ icono }: { icono: ComponentProps<typeof Ionicons>['name'] }) {
+  return (
+    <View style={styles.marca}>
+      <Logo tamano={96} />
+      <View style={styles.icon}>
+        <Ionicons name={icono} size={28} color={colors.blue} />
+      </View>
+    </View>
+  );
 }
 
 export default function NuevaContrasenaScreen() {
@@ -151,10 +162,10 @@ export default function NuevaContrasenaScreen() {
     return (
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={[styles.content, styles.contenidoCentrado]}>
-          <View style={styles.icon}>
-            <Ionicons name="time-outline" size={30} color={AZUL_ICONO} />
-          </View>
-          <AppText style={[styles.title, styles.textoCentrado]}>El enlace venció</AppText>
+          <Marca icono="time-outline" />
+          <AppText style={[styles.title, styles.textoCentrado]} accessibilityRole="header">
+            El enlace venció
+          </AppText>
           <AppText style={[styles.description, styles.textoCentrado]}>
             Los enlaces para crear una contraseña nueva duran 1 hora y sirven una sola vez, desde el
             celular donde los pediste. Pide uno nuevo para continuar.
@@ -181,11 +192,11 @@ export default function NuevaContrasenaScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.icon}>
-            <Ionicons name="key-outline" size={28} color={AZUL_ICONO} />
-          </View>
-          <AppText style={styles.title}>Crea una contraseña nueva</AppText>
-          <AppText style={styles.description}>
+          <Marca icono="key-outline" />
+          <AppText style={[styles.title, styles.textoCentrado]} accessibilityRole="header">
+            Crea una contraseña nueva
+          </AppText>
+          <AppText style={[styles.description, styles.textoCentrado]}>
             Elige una contraseña que no hayas usado antes en esta cuenta.
           </AppText>
 
@@ -204,7 +215,7 @@ export default function NuevaContrasenaScreen() {
               submitBehavior="submit"
               onSubmitEditing={() => confirmacionRef.current?.focus()}
             />
-            <AppText variant="caption" style={styles.hint}>
+            <AppText style={styles.hint}>
               Usa al menos 8 caracteres, con una mayúscula, una minúscula y un número.
             </AppText>
             <PasswordField
@@ -261,16 +272,18 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
   },
+  marca: {
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: spacing.lg,
+  },
   icon: {
-    width: 74,
-    height: 74,
-    borderRadius: 37,
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
+    width: 56,
+    height: 56,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.skyLight,
-    boxShadow: '0px 0px 0px 10px rgba(135, 180, 214, 0.1)',
+    backgroundColor: colors.blueLight,
   },
   textoCentrado: {
     textAlign: 'center',
@@ -278,26 +291,30 @@ const styles = StyleSheet.create({
   title: {
     marginBottom: spacing.md,
     fontFamily: fonts.serif,
-    fontSize: 38,
-    lineHeight: 40,
-    letterSpacing: -1.3,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.8,
+    color: colors.text,
   },
   description: {
-    fontSize: 13,
-    lineHeight: 21,
+    fontSize: 15,
+    lineHeight: 22,
     color: colors.textSecondary,
   },
   form: {
     marginTop: 28,
-    gap: 17,
+    gap: 16,
   },
   hint: {
-    marginTop: -10,
+    marginTop: -8,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSecondary,
   },
   link: {
     alignSelf: 'center',
     fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontSize: 15,
     color: colors.primary,
   },
 });

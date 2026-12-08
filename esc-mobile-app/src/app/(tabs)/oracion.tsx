@@ -134,14 +134,14 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   encabezado: {
-    paddingHorizontal: 24,
-    paddingTop: 18,
+    paddingHorizontal: 20,
+    paddingTop: 6,
   },
   rachaReservada: {
-    minHeight: 40,
+    minHeight: 58,
   },
   eyebrow: {
-    marginTop: 30,
+    marginTop: 24,
   },
   saludo: {
     marginTop: 8,
@@ -161,8 +161,8 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   secciones: {
-    paddingTop: 21,
-    paddingHorizontal: 14,
+    paddingTop: 22,
+    paddingHorizontal: 20,
     gap: 12,
   },
 });

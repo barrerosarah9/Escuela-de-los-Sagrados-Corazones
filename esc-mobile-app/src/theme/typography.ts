@@ -20,5 +20,5 @@ export const textVariants = StyleSheet.create({
   },
   body: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 21 },
   label: { fontFamily: fonts.sansBold, fontSize: 12 },
-  caption: { fontFamily: fonts.sans, fontSize: 10, lineHeight: 14 },
+  caption: { fontFamily: fonts.sans, fontSize: 12, lineHeight: 17 },
 });
