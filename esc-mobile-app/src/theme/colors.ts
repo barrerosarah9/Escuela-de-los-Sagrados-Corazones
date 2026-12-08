@@ -14,6 +14,7 @@ export const colors = {
   goldDark: '#8A6A12',
   text: '#0B2545',
   textSecondary: '#5E6472',
+  textOnDark: 'rgba(255, 255, 255, 0.85)',
   placeholder: '#5E6472',
   tabInactive: '#5E6472',
   tabBar: '#EFE6D2',

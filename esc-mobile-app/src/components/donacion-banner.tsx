@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 import { Button } from './button';
 
 export function DonacionBanner() {
   return (
     <View style={styles.banner}>
-      <View style={styles.rayos} pointerEvents="none" />
-      <AppText variant="eyebrow" color={colors.accent}>
+      <View style={styles.rayos} />
+      <AppText variant="eyebrow" color={colors.white}>
         Donación voluntaria
       </AppText>
       <AppText style={styles.titulo}>Ayúdanos a seguir llevando esperanza</AppText>
@@ -27,9 +27,9 @@ export function DonacionBanner() {
 
 const styles = StyleSheet.create({
   banner: {
-    marginHorizontal: 14,
-    padding: 25,
-    borderRadius: 28,
+    marginHorizontal: 20,
+    padding: 24,
+    borderRadius: radius.card,
     backgroundColor: colors.primary,
     overflow: 'hidden',
   },
@@ -41,9 +41,10 @@ const styles = StyleSheet.create({
     top: -70,
     borderRadius: 95,
     borderWidth: 1,
-    borderColor: 'rgba(224, 188, 88, 0.3)',
+    borderColor: 'rgba(233, 196, 106, 0.3)',
     boxShadow:
-      '0px 0px 0px 24px rgba(224, 188, 88, 0.05), 0px 0px 0px 48px rgba(224, 188, 88, 0.04)',
+      '0px 0px 0px 24px rgba(233, 196, 106, 0.06), 0px 0px 0px 48px rgba(233, 196, 106, 0.04)',
+    pointerEvents: 'none',
   },
   titulo: {
     marginTop: 9,
@@ -51,15 +52,16 @@ const styles = StyleSheet.create({
     maxWidth: 260,
     fontFamily: fonts.serif,
     fontSize: 31,
-    lineHeight: 32,
+    lineHeight: 33,
     letterSpacing: -1,
     color: colors.white,
   },
   texto: {
     marginBottom: 18,
     maxWidth: 290,
-    fontSize: 12,
-    lineHeight: 18,
-    color: 'rgba(255, 255, 255, 0.78)',
+    fontFamily: fonts.sans,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.textOnDark,
   },
 });
