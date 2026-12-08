@@ -1,5 +1,6 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform, Share } from 'react-native';
+import { colors } from '../theme';
 import { supabase } from './supabase';
 
 export const BUCKET_PDF = 'contenidos-pdf';
@@ -77,9 +78,9 @@ export function htmlDelVisor(url: string) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=4, user-scalable=yes">
 <style>
-body{margin:0;background:#F2F3F4;font-family:sans-serif}
+body{margin:0;background:${colors.surfaceMuted};font-family:sans-serif}
 #paginas{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
-canvas{width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(25,14,14,.12)}
+canvas{width:100%;height:auto;background:${colors.white};border-radius:6px;box-shadow:0 4px 16px ${colors.border}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>

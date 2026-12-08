@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { formatearHora, type EstadoOracionEnVivo } from '../lib/oracion-en-vivo';
-import { colors, fonts, radius } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 import { PuntoEnVivo } from './punto-en-vivo';
 
@@ -159,10 +159,8 @@ const styles = StyleSheet.create({
     top: -100,
     borderRadius: 100,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    boxShadow:
-      '0px 0px 0px 26px rgba(255, 255, 255, 0.05), 0px 0px 0px 52px rgba(255, 255, 255, 0.03)',
     pointerEvents: 'none',
+    ...decor.anillosBlancosSuaves,
   },
   etiqueta: {
     flexDirection: 'row',

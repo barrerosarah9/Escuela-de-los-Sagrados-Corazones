@@ -11,7 +11,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 import { abrirSeccion, diaDeHoy, type ClaveSeccion } from '../lib/secciones-oracion';
-import { colors, fonts, radius } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 
 type Destacado = {
@@ -156,9 +156,8 @@ const styles = StyleSheet.create({
     top: -90,
     borderRadius: 110,
     borderWidth: 1,
-    borderColor: 'rgba(233, 196, 106, 0.3)',
-    boxShadow:
-      '0px 0px 0px 28px rgba(233, 196, 106, 0.07), 0px 0px 0px 56px rgba(233, 196, 106, 0.04)',
+    pointerEvents: 'none',
+    ...decor.anillosDorados,
   },
   textos: {
     position: 'absolute',

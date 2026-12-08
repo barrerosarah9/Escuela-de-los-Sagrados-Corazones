@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { colors, fonts, radius } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 import { Button } from './button';
 
@@ -41,10 +41,8 @@ const styles = StyleSheet.create({
     top: -70,
     borderRadius: 95,
     borderWidth: 1,
-    borderColor: 'rgba(233, 196, 106, 0.3)',
-    boxShadow:
-      '0px 0px 0px 24px rgba(233, 196, 106, 0.06), 0px 0px 0px 48px rgba(233, 196, 106, 0.04)',
     pointerEvents: 'none',
+    ...decor.anillosDorados,
   },
   titulo: {
     marginTop: 9,

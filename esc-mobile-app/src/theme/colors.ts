@@ -6,8 +6,6 @@ export const colors = {
   blue: '#003893',
   blueDark: '#002566',
   blueLight: '#E8EEF8',
-  sky: '#003893',
-  skyLight: '#E8EEF8',
   accent: '#E9C46A',
   accentLight: '#F8EDCF',
   gold: '#C9A227',

@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, fonts, radius } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 
 export type TonoSeccion = 'amarillo' | 'rojo' | 'azul';
@@ -75,14 +75,11 @@ const styles = StyleSheet.create({
     top: -82,
     borderRadius: 88,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    boxShadow:
-      '0px 0px 0px 24px rgba(255, 255, 255, 0.08), 0px 0px 0px 48px rgba(255, 255, 255, 0.045)',
+    pointerEvents: 'none',
+    ...decor.anillosBlancos,
   },
   anillosDorados: {
-    borderColor: 'rgba(233, 196, 106, 0.3)',
-    boxShadow:
-      '0px 0px 0px 24px rgba(233, 196, 106, 0.07), 0px 0px 0px 48px rgba(233, 196, 106, 0.04)',
+    ...decor.anillosDorados,
   },
   icono: {
     width: 49,
@@ -90,10 +87,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
+    backgroundColor: decor.fondoIconoClaro,
   },
   iconoOscuro: {
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    backgroundColor: decor.fondoIconoOscuro,
   },
   textos: {
     flex: 1,
