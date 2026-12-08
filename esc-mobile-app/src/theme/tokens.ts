@@ -8,13 +8,17 @@ export const spacing = {
 } as const;
 
 export const radius = {
+  badge: 8,
+  tile: 12,
+  iconButton: 14,
   input: 15,
   button: 17,
+  row: 18,
   card: 24,
   pill: 999,
 } as const;
 
 export const shadows = {
-  card: '0px 16px 40px rgba(61, 42, 33, 0.1)',
-  primaryButton: '0px 10px 24px rgba(161, 30, 33, 0.2)',
+  card: '0px 1px 2px rgba(11, 37, 69, 0.04)',
+  primaryButton: '0px 1px 2px rgba(181, 18, 27, 0.12)',
 } as const;

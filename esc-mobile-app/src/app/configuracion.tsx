@@ -3,10 +3,11 @@ import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../components/app-text';
 import { BackHeader } from '../components/back-header';
+import { Logo } from '../components/logo';
 import { MenuRow, MenuSeparator } from '../components/menu-row';
 import { cerrarSesion, confirmarCierreDeSesion } from '../lib/cerrar-sesion';
 import { confirmarEliminacionDeCuenta, eliminarCuenta } from '../lib/eliminar-cuenta';
-import { colors, fonts, spacing } from '../theme';
+import { colors, fonts, radius } from '../theme';
 
 function proximamente(opcion: string) {
   Alert.alert('Disponible pronto', `${opcion} estará disponible en una próxima versión.`);
@@ -45,9 +46,11 @@ export default function ConfiguracionScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <AppText style={styles.title}>Configuración de la cuenta</AppText>
+        <AppText style={styles.title} accessibilityRole="header">
+          Configuración de la cuenta
+        </AppText>
 
         <View style={styles.section}>
           <AppText variant="eyebrow">Seguridad</AppText>
@@ -129,25 +132,26 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    paddingHorizontal: spacing.xl,
-    paddingBottom: spacing.xxl,
-    gap: spacing.xl,
+    paddingHorizontal: 20,
+    paddingBottom: 32,
+    gap: 24,
   },
   title: {
-    marginTop: spacing.sm,
+    marginTop: 4,
     fontFamily: fonts.serif,
-    fontSize: 34,
+    fontSize: 32,
     lineHeight: 38,
-    letterSpacing: -1.1,
+    letterSpacing: -0.8,
+    color: colors.text,
   },
   section: {
     gap: 10,
   },
   card: {
-    borderRadius: 20,
+    borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     overflow: 'hidden',
   },
 });

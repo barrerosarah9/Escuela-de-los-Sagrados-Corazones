@@ -7,6 +7,7 @@ import { EstadoVacio } from '../../components/estado-vacio';
 import { ListaDia } from '../../components/lista-dia';
 import { ListaMes } from '../../components/lista-mes';
 import { ListaSemana } from '../../components/lista-semana';
+import { Logo } from '../../components/logo';
 import { diaSemanaIso } from '../../lib/oraciones-hoy';
 import {
   descripcionSeccion,
@@ -43,7 +44,7 @@ export default function SeccionScreen() {
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <ScrollView contentContainerStyle={styles.contenido}>
         <View style={styles.encabezado}>
           <AppText variant="eyebrow">{ETIQUETAS_SECCION[clave]}</AppText>
@@ -70,7 +71,7 @@ const styles = StyleSheet.create({
   },
   encabezado: {
     gap: 8,
-    paddingHorizontal: 24,
-    paddingTop: 8,
+    paddingHorizontal: 20,
+    paddingTop: 4,
   },
 });

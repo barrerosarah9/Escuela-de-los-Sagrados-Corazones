@@ -4,18 +4,45 @@ import { StyleSheet, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { AppText } from './app-text';
 
+type NombreIcono = ComponentProps<typeof Ionicons>['name'];
+
+type Tono = 'error' | 'info' | 'exito';
+
 type Props = {
   message: string;
-  icon?: ComponentProps<typeof Ionicons>['name'];
+  icon?: NombreIcono;
+  tono?: Tono;
   children?: ReactNode;
 };
 
-export function FormAlert({ message, icon = 'alert-circle-outline', children }: Props) {
+const FONDOS: Record<Tono, string> = {
+  error: colors.primarySoft,
+  info: colors.accentLight,
+  exito: colors.successSoft,
+};
+
+const TEXTOS: Record<Tono, string> = {
+  error: colors.primary,
+  info: colors.text,
+  exito: colors.successText,
+};
+
+const ICONOS: Record<Tono, NombreIcono> = {
+  error: 'alert-circle-outline',
+  info: 'information-circle-outline',
+  exito: 'checkmark-circle-outline',
+};
+
+export function FormAlert({ message, icon, tono = 'error', children }: Props) {
   return (
-    <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.alert}>
+    <View
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[styles.alert, { backgroundColor: FONDOS[tono] }]}
+    >
       <View style={styles.messageRow}>
-        <Ionicons name={icon} size={14} color={colors.primary} />
-        <AppText style={styles.message}>{message}</AppText>
+        <Ionicons name={icon ?? ICONOS[tono]} size={18} color={TEXTOS[tono]} />
+        <AppText style={[styles.message, { color: TEXTOS[tono] }]}>{message}</AppText>
       </View>
       {children ? <View style={styles.actions}>{children}</View> : null}
     </View>
@@ -24,30 +51,26 @@ export function FormAlert({ message, icon = 'alert-circle-outline', children }: 
 
 const styles = StyleSheet.create({
   alert: {
-    paddingVertical: 11,
-    paddingHorizontal: 13,
-    borderRadius: 13,
-    backgroundColor: 'rgba(161, 30, 33, 0.055)',
-    alignItems: 'center',
-    gap: 6,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    gap: 8,
   },
   messageRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    alignItems: 'flex-start',
+    gap: 10,
   },
   message: {
     flexShrink: 1,
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.primary,
-    textAlign: 'center',
+    fontFamily: fonts.sansMedium,
+    fontSize: 13,
+    lineHeight: 19,
   },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
     gap: 16,
+    paddingLeft: 28,
   },
 });

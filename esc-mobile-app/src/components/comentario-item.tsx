@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
     paddingVertical: 10,
-    paddingHorizontal: 17,
+    paddingHorizontal: 20,
   },
   cuerpo: {
     flex: 1,
@@ -52,15 +52,17 @@ const styles = StyleSheet.create({
   },
   nombre: {
     flexShrink: 1,
-    fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 14,
+    color: colors.text,
   },
   fecha: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.textSecondary,
   },
   texto: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 15,
+    lineHeight: 21,
+    color: colors.text,
   },
 });

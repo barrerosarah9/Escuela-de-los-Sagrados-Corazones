@@ -2,13 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { isAuthApiError, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../../components/app-text';
 import { BackHeader } from '../../components/back-header';
 import { Button } from '../../components/button';
 import { FormAlert } from '../../components/form-alert';
+import { Logo } from '../../components/logo';
 import { TextField } from '../../components/text-field';
 import { supabase } from '../../lib/supabase';
 import { normalizarCorreo } from '../../lib/validaciones-registro';
@@ -24,6 +25,17 @@ const MENSAJES_AVISO: Record<Aviso, string> = {
   limite: 'Hiciste varios intentos seguidos. Espera unos minutos e inténtalo de nuevo.',
   desconocido: 'No pudimos enviar el enlace. Inténtalo de nuevo en unos minutos.',
 };
+
+function Marca({ icono }: { icono: ComponentProps<typeof Ionicons>['name'] }) {
+  return (
+    <View style={styles.marca}>
+      <Logo tamano={96} />
+      <View style={styles.icon}>
+        <Ionicons name={icono} size={28} color={colors.blue} />
+      </View>
+    </View>
+  );
+}
 
 export default function RecuperarContrasenaScreen() {
   const params = useLocalSearchParams<{ correo?: string }>();
@@ -115,11 +127,11 @@ export default function RecuperarContrasenaScreen() {
         >
           {enviadoA ? (
             <>
-              <View style={styles.icon}>
-                <Ionicons name="mail-outline" size={30} color={'#315F7E'} />
-              </View>
-              <AppText style={[styles.title, styles.centered]}>Revisa tu correo</AppText>
-              <AppText style={[styles.description, styles.centered]}>
+              <Marca icono="mail-outline" />
+              <AppText style={styles.title} accessibilityRole="header">
+                Revisa tu correo
+              </AppText>
+              <AppText style={styles.description}>
                 Si hay una cuenta con <AppText style={styles.email}>{enviadoA}</AppText>, te
                 enviamos un enlace para crear una contraseña nueva. El enlace vence en 1 hora.
               </AppText>
@@ -136,18 +148,18 @@ export default function RecuperarContrasenaScreen() {
                 <AppText style={styles.switchLink} onPress={usarOtroCorreo}>
                   Usar otro correo
                 </AppText>
-                <AppText variant="caption" style={styles.centered}>
-                  Abre el enlace desde este celular. Si no lo ves, revisa la carpeta de spam o
-                  correo no deseado.
-                </AppText>
+                <FormAlert
+                  tono="info"
+                  message="Abre el enlace desde este celular. Si no lo ves, revisa la carpeta de spam o correo no deseado."
+                />
               </View>
             </>
           ) : (
             <>
-              <View style={styles.icon}>
-                <Ionicons name="lock-closed-outline" size={28} color={'#315F7E'} />
-              </View>
-              <AppText style={styles.title}>Recupera tu contraseña</AppText>
+              <Marca icono="lock-closed-outline" />
+              <AppText style={styles.title} accessibilityRole="header">
+                Recupera tu contraseña
+              </AppText>
               <AppText style={styles.description}>
                 Te enviaremos un enlace seguro para crear una nueva.
               </AppText>
@@ -189,48 +201,50 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: spacing.xl,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xxl,
   },
+  marca: {
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: spacing.lg,
+  },
   icon: {
-    width: 74,
-    height: 74,
-    borderRadius: 37,
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
+    width: 56,
+    height: 56,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.skyLight,
-    boxShadow: '0px 0px 0px 10px rgba(135, 180, 214, 0.1)',
-  },
-  centered: {
-    textAlign: 'center',
+    backgroundColor: colors.blueLight,
   },
   title: {
     marginBottom: spacing.md,
     fontFamily: fonts.serif,
-    fontSize: 38,
-    lineHeight: 40,
-    letterSpacing: -1.3,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.8,
+    textAlign: 'center',
+    color: colors.text,
   },
   description: {
-    fontSize: 13,
-    lineHeight: 21,
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: 'center',
     color: colors.textSecondary,
   },
   email: {
     fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontSize: 15,
     color: colors.text,
   },
   form: {
     marginTop: 28,
-    gap: 17,
+    gap: 16,
   },
   switchLink: {
     alignSelf: 'center',
     fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontSize: 15,
     color: colors.primary,
   },
 });

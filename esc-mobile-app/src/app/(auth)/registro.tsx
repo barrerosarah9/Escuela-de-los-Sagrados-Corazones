@@ -181,7 +181,7 @@ export default function RegistroScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           contentContainerStyle={styles.content}
@@ -189,11 +189,10 @@ export default function RegistroScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.heading}>
-            <Logo />
-            <AppText style={styles.title}>Únete a la comunidad</AppText>
-            <AppText color={colors.textSecondary}>
-              Creamos este espacio para caminar contigo.
+            <AppText style={styles.title} accessibilityRole="header">
+              Únete a la comunidad
             </AppText>
+            <AppText style={styles.subtitle}>Creamos este espacio para caminar contigo.</AppText>
           </View>
 
           <View style={styles.form}>
@@ -243,7 +242,7 @@ export default function RegistroScreen() {
               submitBehavior="submit"
               onSubmitEditing={() => confirmacionRef.current?.focus()}
             />
-            <AppText variant="caption" style={styles.hint}>
+            <AppText style={styles.hint}>
               Usa al menos 8 caracteres, con una mayúscula, una minúscula y un número.
             </AppText>
             <PasswordField
@@ -344,25 +343,33 @@ const styles = StyleSheet.create({
   },
   heading: {
     marginTop: spacing.sm,
+    gap: 6,
   },
   title: {
-    marginTop: 30,
-    marginBottom: 10,
     fontFamily: fonts.serif,
-    fontSize: 40,
-    lineHeight: 42,
-    letterSpacing: -1.4,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.8,
+    color: colors.text,
+  },
+  subtitle: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: colors.textSecondary,
   },
   form: {
-    marginTop: 28,
-    gap: 17,
+    marginTop: 24,
+    gap: 16,
   },
   hint: {
-    marginTop: -10,
+    marginTop: -8,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSecondary,
   },
   alertLink: {
     fontFamily: fonts.sansBold,
-    fontSize: 12,
+    fontSize: 13,
     color: colors.link,
     textDecorationLine: 'underline',
   },
@@ -377,7 +384,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
   },
   dividerText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   socialRow: {
     flexDirection: 'row',
@@ -388,13 +395,13 @@ const styles = StyleSheet.create({
   },
   switchCopy: {
     marginTop: spacing.xs,
-    fontSize: 12,
+    fontSize: 15,
     textAlign: 'center',
     color: colors.textSecondary,
   },
   switchLink: {
     fontFamily: fonts.sansBold,
-    fontSize: 12,
+    fontSize: 15,
     color: colors.primary,
   },
 });

@@ -8,6 +8,7 @@ import { BackHeader } from '../components/back-header';
 import { EstadoError } from '../components/estado-error';
 import { EstadoVacio } from '../components/estado-vacio';
 import { ListaCarga } from '../components/lista-carga';
+import { Logo } from '../components/logo';
 import { PdfOracion } from '../components/pdf-oracion';
 import { VideoOracion } from '../components/video-oracion';
 import {
@@ -21,7 +22,7 @@ import {
 import { esDeSantificaElDia, registrarDiaDeOracion } from '../lib/racha';
 import { useSession } from '../lib/session';
 import { useCarga } from '../lib/use-carga';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 
 const ETIQUETAS: Partial<Record<SeccionCatalogo, string>> = {
   dia: 'Oración de la jornada',
@@ -59,7 +60,7 @@ function Formato({
   return (
     <View style={styles.formato}>
       <View style={styles.formatoIcono}>
-        <Ionicons name={icono} size={20} color={colors.primary} />
+        <Ionicons name={icono} size={20} color={colors.blue} />
       </View>
       <View style={styles.formatoTextos}>
         <AppText style={styles.formatoTitulo}>{titulo}</AppText>
@@ -84,13 +85,7 @@ function TarjetaContenido({
       {contenido.youtube_url ? (
         <VideoOracion enlace={contenido.youtube_url} titulo={titulo} />
       ) : null}
-      {contenido.pdf_path ? (
-        <PdfOracion
-          contenidoId={contenido.id}
-          ruta={contenido.pdf_path}
-          nombre={contenido.nombre}
-        />
-      ) : null}
+      {contenido.pdf_path ? <PdfOracion contenidoId={contenido.id} /> : null}
       {contenido.imagen_path ? (
         <Formato icono="image-outline" titulo="Imagen de la oración" />
       ) : null}
@@ -179,7 +174,7 @@ export default function DetalleOracionScreen() {
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <ScrollView
         contentContainerStyle={styles.contenido}
         refreshControl={
@@ -207,25 +202,25 @@ const styles = StyleSheet.create({
   },
   encabezado: {
     gap: 8,
-    paddingHorizontal: 24,
-    paddingTop: 8,
+    paddingHorizontal: 20,
+    paddingTop: 4,
   },
   contenidos: {
-    gap: 12,
-    paddingHorizontal: 14,
+    gap: 14,
+    paddingHorizontal: 20,
     paddingTop: 22,
   },
   tarjeta: {
-    gap: 10,
+    gap: 14,
     padding: 16,
-    borderRadius: 20,
+    borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   nombre: {
     fontFamily: fonts.sansSemiBold,
-    fontSize: 15,
+    fontSize: 16,
     color: colors.text,
   },
   formato: {
@@ -234,12 +229,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   formatoIcono: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
+    width: 44,
+    height: 44,
+    borderRadius: radius.tile,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.blueLight,
   },
   formatoTextos: {
     flex: 1,
@@ -247,8 +242,8 @@ const styles = StyleSheet.create({
   },
   formatoTitulo: {
     fontFamily: fonts.sansSemiBold,
-    fontSize: 14,
-    lineHeight: 19,
+    fontSize: 15,
+    lineHeight: 20,
     color: colors.text,
   },
 });

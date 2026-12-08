@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, fonts, radius } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 
 export type TonoSeccion = 'amarillo' | 'rojo' | 'azul';
@@ -18,11 +18,11 @@ type Props = {
 const FONDOS: Record<TonoSeccion, string> = {
   amarillo: colors.accent,
   rojo: colors.primary,
-  azul: colors.sky,
+  azul: colors.blue,
 };
 
 export function SeccionOracionCard({ icono, etiqueta, titulo, descripcion, tono, onPress }: Props) {
-  const oscuro = tono === 'rojo';
+  const oscuro = tono !== 'amarillo';
   const colorTexto = oscuro ? colors.white : colors.text;
 
   return (
@@ -45,7 +45,9 @@ export function SeccionOracionCard({ icono, etiqueta, titulo, descripcion, tono,
         <AppText style={[styles.titulo, { color: colorTexto }]} numberOfLines={1}>
           {titulo}
         </AppText>
-        <AppText style={[styles.descripcion, { color: colorTexto }]}>{descripcion}</AppText>
+        <AppText style={[styles.descripcion, { color: colorTexto }]} numberOfLines={3}>
+          {descripcion}
+        </AppText>
       </View>
       <Ionicons name="chevron-forward" size={24} color={colorTexto} />
     </Pressable>
@@ -73,14 +75,11 @@ const styles = StyleSheet.create({
     top: -82,
     borderRadius: 88,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    boxShadow:
-      '0px 0px 0px 24px rgba(255, 255, 255, 0.08), 0px 0px 0px 48px rgba(255, 255, 255, 0.045)',
+    pointerEvents: 'none',
+    ...decor.anillosBlancos,
   },
   anillosDorados: {
-    borderColor: 'rgba(224, 188, 88, 0.28)',
-    boxShadow:
-      '0px 0px 0px 24px rgba(224, 188, 88, 0.055), 0px 0px 0px 48px rgba(224, 188, 88, 0.03)',
+    ...decor.anillosDorados,
   },
   icono: {
     width: 49,
@@ -88,10 +87,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
+    backgroundColor: decor.fondoIconoClaro,
   },
   iconoOscuro: {
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    backgroundColor: decor.fondoIconoOscuro,
   },
   textos: {
     flex: 1,
@@ -102,7 +101,7 @@ const styles = StyleSheet.create({
     fontSize: 9,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
-    opacity: 0.7,
+    opacity: 0.8,
   },
   titulo: {
     fontFamily: fonts.serif,
@@ -114,6 +113,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sans,
     fontSize: 12,
     lineHeight: 17,
-    opacity: 0.75,
+    opacity: 0.85,
   },
 });

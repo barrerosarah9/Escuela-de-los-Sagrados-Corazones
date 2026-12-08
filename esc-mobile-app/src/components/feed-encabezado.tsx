@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
 import { AppText } from './app-text';
 import { DestacadosInicio } from './destacados-inicio';
 
@@ -25,15 +24,13 @@ export function FeedEncabezado({ oracionEnVivo }: Props) {
 
 const styles = StyleSheet.create({
   oracionEnVivo: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingTop: 8,
   },
   comunidad: {
     gap: 5,
-    paddingHorizontal: 24,
-    paddingTop: 18,
-    paddingBottom: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    paddingHorizontal: 20,
+    paddingTop: 22,
+    paddingBottom: 16,
   },
 });

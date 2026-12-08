@@ -19,12 +19,12 @@ type Props = {
 
 const fondoIcono: Record<Tono, string> = {
   error: colors.primarySoft,
-  informativo: colors.skyLight,
+  informativo: colors.blueLight,
 };
 
 const colorIcono: Record<Tono, string> = {
   error: colors.primary,
-  informativo: colors.link,
+  informativo: colors.blue,
 };
 
 const colorTitulo: Record<Tono, string> = {
