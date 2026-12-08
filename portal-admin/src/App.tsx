@@ -9,6 +9,7 @@ import { buscarContenidos, CONTENIDOS_POR_PAGINA, IMAGENES_POR_PAGINA, LARGO_MAX
 import { actualizarContenido, campoVariante, diasAsignados, eliminarContenido, ErrorContenido, esWidget, FORMATO_PDF, FORMATOS_IMAGEN, guardarContenido, LARGO_MAXIMO_NOMBRE, nombreSugerido, oracionLlena, siguienteNumero, tieneErrores as tieneErroresContenido, validarArchivo, validarContenido, validarEdicion, type ErroresContenido } from "./lib/contenidos";
 import { bloqueoDelDia, buscarHoraMaria, cargarDias, copiarProgramacion, esPrimeraSemana, esSabado, faltantes, guardarDia, listarImagenesWidget, listarOpcionesOficios, listarOpcionesVariables, listarOracionesCalendario, MENSAJES_CALENDARIO, oficioDeLaSemana, oracionesDelMes, oracionesEditables, oracionesRequeridas, urlVistaPrevia, type DiaCalendario, type EstadoDia, type ModoCopia, type OpcionContenido, type OracionCalendario, type OracionesCalendario, type Selecciones } from "./lib/calendario";
 import { crearPublicacion, editarPublicacion, eliminarPublicacion, listarPublicaciones, MAXIMO_IMAGENES, MENSAJES_PUBLICACION, urlImagen, validarImagen, type Publicacion } from "./lib/publicaciones";
+import { describirPeriodo, NOMBRES_SECCION, obtenerResumen, OPCIONES_PERIODO, rangoDePeriodo, validarPeriodo, type OpcionPeriodo, type Periodo, type ResumenEstadisticas } from "./lib/estadisticas";
 
 type Section =
   | "Resumen"
@@ -132,31 +133,96 @@ function Login({ onLogin }: { onLogin: (administrador: Administrador) => void })
   </main>;
 }
 
-const prayers = [
-  ["Oración de la Noche", "1.842 consultas", "12%"],
-  ["Santo Rosario de Hoy", "1.536 consultas", "9%"],
-  ["Divina Cita", "1.204 consultas", "7%"],
-  ["Evangelio de Hoy", "986 consultas", "5%"],
-  ["Hora de reparación", "742 consultas", "3%"],
-];
+const numeroCorto = (n: number) => n.toLocaleString("es-CO");
+const pesosDeCentavos = (centavos: number) => "$" + Math.round(centavos / 100).toLocaleString("es-CO");
+const porcentaje = (parte: number, total: number) => total ? `${Math.round((parte / total) * 100)}%` : "0%";
+const plural = (n: number, singular: string, varios: string) => `${numeroCorto(n)} ${n === 1 ? singular : varios}`;
+const horaCorta = (hora: string) => {
+  const [h, m] = hora.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "a. m." : "p. m."}`;
+};
 
 function Summary() {
-  const [period, setPeriod] = useState("Este mes");
-  const [empty, setEmpty] = useState(false);
+  const [opcion, setOpcion] = useState<OpcionPeriodo>("mes_actual");
+  const [periodo, setPeriodo] = useState<Periodo>(() => rangoDePeriodo("mes_actual") as Periodo);
+  const [desde, setDesde] = useState("");
+  const [hasta, setHasta] = useState("");
+  const [errorPeriodo, setErrorPeriodo] = useState("");
+  const [resumen, setResumen] = useState<ResumenEstadisticas | null>(null);
+  const [cargando, setCargando] = useState(true);
+  const [errorCarga, setErrorCarga] = useState("");
+  const [intento, setIntento] = useState(0);
+
+  useEffect(() => {
+    let activo = true;
+    setCargando(true);
+    setErrorCarga("");
+    obtenerResumen(periodo)
+      .then(datos => { if (activo) setResumen(datos); })
+      .catch((e: Error) => { if (activo) setErrorCarga(e.message); })
+      .finally(() => { if (activo) setCargando(false); });
+    return () => { activo = false; };
+  }, [periodo.desde, periodo.hasta, intento]);
+
+  const cambiarOpcion = (valor: string) => {
+    const nueva = valor as OpcionPeriodo;
+    setOpcion(nueva);
+    setErrorPeriodo("");
+    if (nueva === "personalizado") {
+      setDesde(periodo.desde);
+      setHasta(periodo.hasta);
+      return;
+    }
+    const rango = rangoDePeriodo(nueva);
+    if (rango) setPeriodo(rango);
+  };
+
+  const aplicar = () => {
+    const error = validarPeriodo(desde, hasta);
+    setErrorPeriodo(error ?? "");
+    if (!error) setPeriodo({ desde, hasta });
+  };
+
+  const etiquetaPeriodo = OPCIONES_PERIODO.find(o => o.valor === opcion)?.etiqueta ?? "";
+  const textoPeriodo = describirPeriodo(periodo);
+  const u = resumen?.usuarios;
+  const d = resumen?.donaciones;
+  const a = resumen?.asistencia;
+  const oraciones = resumen?.oracionesMasConsultadas ?? [];
+  const maximo = Math.max(1, ...oraciones.map(o => o.consultas));
+  const encuentros = [...(a?.detalle ?? [])].reverse();
+  const sinValor = "—";
+
   const stats = [
-    ["Usuarios registrados", empty ? "0" : "2.486", "users", "+8,2%"],
-    ["Usuarios activos", empty ? "0" : "1.924", "heart", "+5,4%"],
-    ["Donaciones del mes", empty ? "$0" : "$12.480.000", "gift", "+12,6%"],
-    ["Asistencia confirmada", empty ? "0" : "368", "calendar", "+3,8%"],
+    ["Usuarios registrados", u ? numeroCorto(u.registrados) : sinValor, "users", u ? `${plural(u.nuevos, "nuevo", "nuevos")} en el periodo` : ""],
+    ["Usuarios activos", u ? numeroCorto(u.activos) : sinValor, "heart", u ? `${porcentaje(u.activos, u.registrados)} de los registrados` : ""],
+    [opcion === "mes_actual" ? "Donaciones del mes" : "Donaciones del periodo", d ? pesosDeCentavos(d.totalCentavos) : sinValor, "gift", d ? `${plural(d.donaciones, "donación", "donaciones")} · ${plural(d.mensualesActivas, "mensual activa", "mensuales activas")}` : ""],
+    ["Asistencia confirmada", a ? numeroCorto(a.confirmaciones) : sinValor, "calendar", a ? (a.oraciones ? `${plural(a.oraciones, "oración en vivo", "oraciones en vivo")} · promedio ${a.promedio.toLocaleString("es-CO", { maximumFractionDigits: 1 })}` : "Sin oraciones en vivo en el periodo") : ""],
   ];
-  return <><PageHead title="Resumen" subtitle="Una mirada a la actividad de tu comunidad." action={<div className="head-actions"><Button variant="ghost" onClick={() => setEmpty(!empty)}>{empty ? "Ver con datos" : "Ver sin datos"}</Button><Select value={period} onChange={setPeriod}><option>Este mes</option><option>Mes anterior</option><option>Últimos 3 meses</option></Select></div>}/>
-    <div className="stat-grid">{stats.map((s, i) => <Card className={`stat stat-${i}`} key={s[0]}><div className="stat-top"><span className="stat-icon"><Icon name={s[2]}/></span><span className="trend">{s[3]}</span></div><div className="stat-value">{s[1]}</div><div className="stat-label">{s[0]}</div><div className="stat-foot">vs. periodo anterior</div></Card>)}</div>
+
+  const acciones = <div className="head-actions">
+    <Select value={opcion} onChange={cambiarOpcion}>{OPCIONES_PERIODO.map(o => <option key={o.valor} value={o.valor}>{o.etiqueta}</option>)}</Select>
+    {opcion === "personalizado" && <>
+      <Input type="date" value={desde} onChange={setDesde}/>
+      <Input type="date" value={hasta} onChange={setHasta}/>
+      <Button onClick={aplicar} disabled={cargando}>Aplicar</Button>
+    </>}
+  </div>;
+
+  return <><PageHead title="Resumen" subtitle={`Actividad de tu comunidad · ${textoPeriodo}${cargando && resumen ? " · actualizando…" : ""}`} action={acciones}/>
+    {errorPeriodo && <div className="form-error" role="alert" style={{ marginTop: 0, marginBottom: 18 }}>{errorPeriodo}</div>}
+    {errorCarga && <div style={{ marginBottom: 18 }}><Card><Empty title="No pudimos cargar las estadísticas" text={errorCarga}/><div className="comentarios-reintentar"><Button variant="secondary" onClick={() => setIntento(n => n + 1)}>Reintentar</Button></div></Card></div>}
+    <div className="stat-grid" aria-busy={cargando}>{stats.map((s, i) => <Card className={`stat stat-${i}`} key={i}><div className="stat-top"><span className="stat-icon"><Icon name={s[2]}/></span></div><div className="stat-value">{s[1]}</div><div className="stat-label">{s[0]}</div><div className="stat-foot">{s[3]}</div></Card>)}</div>
     <div className="dashboard-grid">
-      <Card><div className="card-head"><div><div className="card-title">Oraciones más consultadas</div><div className="muted">Preferencias de la comunidad · {period.toLowerCase()}</div></div><button className="icon-btn"><Icon name="more"/></button></div>
-        {empty ? <Empty title="Aún no hay consultas" text="Los datos aparecerán cuando la comunidad empiece a interactuar."/> : <div className="rank-list">{prayers.map((p, i) => <div className="rank-row" key={p[0]}><span className="rank">{i + 1}</span><div><b>{p[0]}</b><small>{p[1]}</small></div><div className="bar"><i style={{width: `${82 - i * 12}%`}}/></div><strong>{p[2]}</strong></div>)}</div>}
+      <Card><div className="card-head"><div><div className="card-title">Oraciones más consultadas</div><div className="muted">Preferencias de la comunidad · {etiquetaPeriodo.toLowerCase()}</div></div></div>
+        {!resumen ? <Empty title={cargando ? "Cargando…" : "Sin datos"} text={cargando ? "Un momento, por favor." : "Vuelve a intentarlo en unos minutos."}/>
+          : oraciones.length ? <div className="rank-list">{oraciones.map((o, i) => <div className="rank-row" key={o.oracionId}><span className="rank">{i + 1}</span><div><b>{o.nombre}</b><small>{NOMBRES_SECCION[o.seccion] ?? o.seccion}</small></div><div className="bar"><i style={{ width: `${Math.round((o.consultas / maximo) * 100)}%` }}/></div><strong title={plural(o.consultas, "consulta", "consultas")}>{numeroCorto(o.consultas)}</strong></div>)}</div>
+          : <Empty title="0 consultas en este periodo" text="Cuando la comunidad abra oraciones desde la app, aparecerán aquí las más consultadas."/>}
       </Card>
-      <Card className="activity-card"><div className="card-head"><div><div className="card-title">Actividad reciente</div><div className="muted">Últimas actualizaciones</div></div></div>
-        <div className="timeline"><Timeline color="red" title="Nueva donación recibida" text="María L. donó $120.000" time="Hace 18 min"/><Timeline color="blue" title="Publicación compartida" text="Reflexión del Sagrado Corazón" time="Hace 2 h"/><Timeline color="yellow" title="Oración programada" text="Hora Santa · jueves 8 oct." time="Ayer"/></div>
+      <Card className="activity-card"><div className="card-head"><div><div className="card-title">Oraciones en vivo</div><div className="muted">Asistencia confirmada por encuentro</div></div></div>
+        {!resumen ? <Empty title={cargando ? "Cargando…" : "Sin datos"} text={cargando ? "Un momento, por favor." : "Vuelve a intentarlo en unos minutos."}/>
+          : encuentros.length ? <div className="timeline attendee-scroll">{encuentros.map(e => <Timeline key={e.oracionEnVivoId} color={e.confirmados ? "red" : "blue"} title={e.titulo} text={plural(e.confirmados, "persona confirmó", "personas confirmaron")} time={`${fechaLarga(e.fecha)} · ${horaCorta(e.hora)}`}/>)}</div>
+          : <Empty title="0 oraciones en vivo" text="No hubo oraciones en vivo programadas en este periodo."/>}
       </Card>
     </div>
   </>;
