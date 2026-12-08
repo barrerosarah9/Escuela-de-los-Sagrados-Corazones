@@ -17,7 +17,7 @@ export default function TiendaScreen() {
         </AppText>
       </View>
       <DonacionBanner />
-      <AppText variant="caption" style={styles.pronto}>
+      <AppText style={styles.pronto}>
         Muy pronto encontrarás aquí libros y artículos religiosos.
       </AppText>
     </ScrollView>
@@ -33,21 +33,24 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   encabezado: {
-    paddingHorizontal: 24,
-    paddingTop: 18,
-    paddingBottom: 22,
+    paddingHorizontal: 20,
+    paddingTop: 6,
+    paddingBottom: 20,
   },
   titulo: {
     marginTop: 8,
     fontFamily: fonts.serif,
-    fontSize: 42,
-    lineHeight: 44,
-    letterSpacing: -1.4,
+    fontSize: 38,
+    lineHeight: 42,
+    letterSpacing: -1.2,
     color: colors.text,
   },
   pronto: {
     marginTop: 22,
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
+    fontSize: 13,
+    lineHeight: 18,
     textAlign: 'center',
+    color: colors.textSecondary,
   },
 });

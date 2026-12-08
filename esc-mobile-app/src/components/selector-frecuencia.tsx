@@ -62,19 +62,19 @@ const styles = StyleSheet.create({
     gap: 6,
     borderRadius: radius.input,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.white,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
   },
   opcionElegida: {
     borderWidth: 2,
     borderColor: colors.primary,
-    backgroundColor: 'rgba(161, 30, 33, 0.06)',
+    backgroundColor: colors.primarySoft,
   },
   presionado: {
     transform: [{ scale: 0.98 }],
   },
   titulo: {
     fontFamily: fonts.sansBold,
-    fontSize: 14,
+    fontSize: 15,
   },
 });

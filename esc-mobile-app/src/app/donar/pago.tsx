@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../../components/app-text';
 import { BackHeader } from '../../components/back-header';
+import { Logo } from '../../components/logo';
 import { esFrecuencia, TITULOS_FRECUENCIA } from '../../lib/frecuencia-donacion';
 import { formatearPesos, textoAMonto, validarMonto } from '../../lib/monto-donacion';
 import { colors, fonts, radius } from '../../theme';
@@ -20,7 +21,7 @@ export default function PagoDonacionScreen() {
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <View style={styles.contenido}>
         <AppText variant="eyebrow">Tu donación</AppText>
         <AppText style={styles.monto} accessibilityRole="header">
@@ -38,7 +39,7 @@ export default function PagoDonacionScreen() {
           </AppText>
         </View>
         <View style={styles.aviso}>
-          <AppText color={colors.textSecondary}>
+          <AppText color={colors.text} style={styles.avisoTexto}>
             {mensual
               ? 'Esta donación mensual se suma a las que ya tengas activas; no reemplaza ninguna. Muy pronto podrás elegir aquí tarjeta, Nequi o DaviPlata.'
               : 'Muy pronto podrás elegir aquí el medio de pago: PSE, Nequi, DaviPlata o tarjeta.'}
@@ -55,8 +56,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   contenido: {
-    paddingHorizontal: 24,
-    paddingTop: 16,
+    paddingHorizontal: 20,
+    paddingTop: 8,
     gap: 10,
   },
   monto: {
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
     gap: 5,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 999,
+    borderRadius: radius.pill,
     backgroundColor: colors.primarySoft,
   },
   etiquetaTexto: {
@@ -89,7 +90,11 @@ const styles = StyleSheet.create({
   aviso: {
     marginTop: 8,
     padding: 16,
-    borderRadius: radius.input,
-    backgroundColor: colors.skyLight,
+    borderRadius: radius.row,
+    backgroundColor: colors.blueLight,
+  },
+  avisoTexto: {
+    fontSize: 14,
+    lineHeight: 20,
   },
 });
