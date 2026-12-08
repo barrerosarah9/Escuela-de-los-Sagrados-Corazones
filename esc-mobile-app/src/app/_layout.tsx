@@ -68,6 +68,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="mes/[dia]" />
         <Stack.Screen name="detalle-oracion" />
         <Stack.Screen name="visor-pdf" />
+        <Stack.Screen name="donar/index" />
+        <Stack.Screen name="donar/pago" />
       </Stack.Protected>
       <Stack.Protected guard={!session} redirectTo="/">
         <Stack.Screen name="(auth)" />
