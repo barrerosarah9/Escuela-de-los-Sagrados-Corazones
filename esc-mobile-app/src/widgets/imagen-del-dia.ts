@@ -1,21 +1,27 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
+import { fechaHoyBogota } from '../lib/perfil';
 import { supabase } from '../lib/supabase';
 
 const BUCKET_IMAGENES = 'contenidos-imagenes';
 const CLAVE_CONTENIDO_GUARDADO = 'widget:imagen-del-dia';
 const CLAVE_TAMANO_GUARDADO = 'widget:imagen-del-dia:tamano';
+const CLAVE_DIA_REVISADO = 'widget:imagen-del-dia:revisado';
 const LADO_MAXIMO_PX = 720;
 const SEGUNDOS_URL_FIRMADA = 300;
 
 type ImagenAsignada = { contenidoId: number; ruta: string };
+
+type DiaVigente = { fecha: string; imagen: ImagenAsignada | null };
 
 export type ImagenWidget = {
   uri: `data:image/png;base64,${string}`;
   ancho: number;
   alto: number;
 };
+
+export type OpcionesActualizacion = { forzar?: boolean };
 
 function carpetaWidget() {
   const carpeta = new Directory(Paths.document, 'widget');
@@ -48,30 +54,38 @@ export function leerImagenGuardada(): ImagenWidget | null {
   }
 }
 
-async function buscarImagenDeHoy(): Promise<ImagenAsignada | null> {
+async function buscarDiaVigente(): Promise<DiaVigente | null> {
   const [{ data: dia, error: errorDia }, { data: oracion, error: errorOracion }] =
     await Promise.all([
       supabase.from('calendario_dias').select('fecha').eq('vigente', true).maybeSingle(),
       supabase.from('oraciones').select('id').eq('seccion', 'widget').maybeSingle(),
     ]);
-  if (errorDia || errorOracion || !dia || !oracion) return null;
+  if (errorDia || errorOracion) throw errorDia ?? errorOracion;
+  if (!dia || !oracion) return null;
+
+  const fecha = dia.fecha as string;
 
   const { data: asignacion, error: errorAsignacion } = await supabase
     .from('calendario_contenidos')
     .select('contenido_id')
-    .eq('fecha', dia.fecha)
+    .eq('fecha', fecha)
     .eq('oracion_id', oracion.id)
     .maybeSingle();
-  if (errorAsignacion || !asignacion) return null;
+  if (errorAsignacion) throw errorAsignacion;
+  if (!asignacion) return { fecha, imagen: null };
 
   const { data: contenido, error: errorContenido } = await supabase
     .from('contenidos')
     .select('id, imagen_path')
     .eq('id', asignacion.contenido_id)
     .maybeSingle();
-  if (errorContenido || !contenido?.imagen_path) return null;
+  if (errorContenido) throw errorContenido;
+  if (!contenido?.imagen_path) return { fecha, imagen: null };
 
-  return { contenidoId: contenido.id as number, ruta: contenido.imagen_path as string };
+  return {
+    fecha,
+    imagen: { contenidoId: contenido.id as number, ruta: contenido.imagen_path as string },
+  };
 }
 
 async function descargarYReducir(imagen: ImagenAsignada) {
@@ -102,18 +116,31 @@ async function descargarYReducir(imagen: ImagenAsignada) {
   }
 }
 
-export async function actualizarImagenDelDia(): Promise<ImagenWidget | null> {
+export async function actualizarImagenDelDia(
+  opciones: OpcionesActualizacion = {},
+): Promise<ImagenWidget | null> {
+  const hoy = fechaHoyBogota();
+  if (!opciones.forzar && localStorage.getItem(CLAVE_DIA_REVISADO) === hoy) {
+    return leerImagenGuardada();
+  }
+
   try {
     const { data } = await supabase.auth.getSession();
     if (!data.session) return leerImagenGuardada();
 
-    const imagen = await buscarImagenDeHoy();
-    if (!imagen) return leerImagenGuardada();
+    const dia = await buscarDiaVigente();
+    if (!dia) return leerImagenGuardada();
 
     const guardada = leerImagenGuardada();
-    if (guardada && contenidoGuardado() === imagen.contenidoId) return guardada;
+    const yaGuardada = guardada !== null && contenidoGuardado() === dia.imagen?.contenidoId;
+    if (dia.imagen && !yaGuardada) {
+      const descargada = await descargarYReducir(dia.imagen);
+      if (!descargada) return guardada;
+    }
 
-    await descargarYReducir(imagen);
+    if (dia.fecha === hoy) {
+      localStorage.setItem(CLAVE_DIA_REVISADO, hoy);
+    }
   } catch {
     return leerImagenGuardada();
   }

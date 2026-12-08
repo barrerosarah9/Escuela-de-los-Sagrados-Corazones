@@ -2,16 +2,16 @@ import { AppState, Platform } from 'react-native';
 import { requestWidgetUpdate } from 'react-native-android-widget';
 
 import { supabase } from '../lib/supabase';
-import { actualizarImagenDelDia } from './imagen-del-dia';
+import { actualizarImagenDelDia, type OpcionesActualizacion } from './imagen-del-dia';
 import { WIDGETS_ESCUELA, WidgetEscuela } from './widget-escuela';
 
 let actualizando = false;
 
-export async function actualizarWidgets() {
+export async function actualizarWidgets(opciones: OpcionesActualizacion = {}) {
   if (Platform.OS !== 'android' || actualizando) return;
   actualizando = true;
   try {
-    const imagen = await actualizarImagenDelDia();
+    const imagen = await actualizarImagenDelDia(opciones);
     for (const nombre of Object.values(WIDGETS_ESCUELA)) {
       await requestWidgetUpdate({
         widgetName: nombre,
@@ -38,6 +38,6 @@ export function iniciarSincronizacionWidgets() {
   });
 
   supabase.auth.onAuthStateChange((evento) => {
-    if (evento === 'SIGNED_IN') void actualizarWidgets();
+    if (evento === 'SIGNED_IN') void actualizarWidgets({ forzar: true });
   });
 }
