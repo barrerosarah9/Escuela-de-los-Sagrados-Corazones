@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
+  Alert,
   Keyboard,
   KeyboardAvoidingView,
   Pressable,
@@ -18,16 +19,14 @@ import { BackHeader } from '../../components/back-header';
 import { Button } from '../../components/button';
 import { Logo } from '../../components/logo';
 import { SelectorFrecuencia } from '../../components/selector-frecuencia';
-import {
-  FRECUENCIA_POR_DEFECTO,
-  sufijoFrecuencia,
-  type Frecuencia,
-} from '../../lib/frecuencia-donacion';
+import { abrirCheckoutDonacion } from '../../lib/checkout-wompi';
+import { FRECUENCIA_POR_DEFECTO, type Frecuencia } from '../../lib/frecuencia-donacion';
 import {
   formatearEntrada,
   formatearPesos,
   MENSAJES_ERROR_MONTO,
   MONTOS_SUGERIDOS,
+  pesosACentavos,
   textoAMonto,
   validarMonto,
   type ErrorMonto,
@@ -43,6 +42,7 @@ export default function DonarScreen() {
   const [enfocado, setEnfocado] = useState(false);
   const [error, setError] = useState<ErrorMonto | null>(null);
   const [frecuencia, setFrecuencia] = useState<Frecuencia>(FRECUENCIA_POR_DEFECTO);
+  const [pagando, setPagando] = useState(false);
 
   useEffect(() => {
     const mostrar = Keyboard.addListener('keyboardDidShow', () => {
@@ -66,6 +66,7 @@ export default function DonarScreen() {
 
   const monto = sugerido ?? textoAMonto(otro);
   const otroActivo = sugerido === null && (enfocado || otro !== '');
+  const mensual = frecuencia === 'mensual';
 
   const elegirSugerido = (valor: number) => {
     setSugerido(valor);
@@ -92,14 +93,34 @@ export default function DonarScreen() {
     otroRef.current?.blur();
   };
 
-  const continuar = () => {
+  const donar = async () => {
     const problema = validarMonto(monto);
     if (problema) {
       setError(problema);
       return;
     }
-    router.push({ pathname: '/donar/pago', params: { monto: String(monto), frecuencia } });
+    if (mensual || pagando) return;
+
+    Keyboard.dismiss();
+    setPagando(true);
+    const resultado = await abrirCheckoutDonacion(pesosACentavos(monto));
+    setPagando(false);
+
+    if (resultado.estado === 'terminado') {
+      router.replace({
+        pathname: '/donar/resultado',
+        params: resultado.transaccionId ? { id: resultado.transaccionId } : {},
+      });
+    } else if (resultado.estado === 'error') {
+      Alert.alert(resultado.titulo, resultado.mensaje);
+    }
   };
+
+  const tituloBoton = mensual
+    ? 'Donación mensual: muy pronto'
+    : monto && !error
+      ? `Donar ${formatearPesos(monto)}`
+      : 'Donar';
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
@@ -191,14 +212,24 @@ export default function DonarScreen() {
           <SelectorFrecuencia valor={frecuencia} onCambiar={elegirFrecuencia} />
 
           <Button
-            title={
-              monto && !error
-                ? `Continuar con ${formatearPesos(monto)}${sufijoFrecuencia(frecuencia)}`
-                : 'Continuar'
-            }
-            onPress={continuar}
+            title={tituloBoton}
+            onPress={donar}
+            disabled={mensual}
+            loading={pagando}
             style={styles.boton}
           />
+          <View style={styles.nota}>
+            <Ionicons
+              name={mensual ? 'time-outline' : 'lock-closed-outline'}
+              size={14}
+              color={colors.textSecondary}
+            />
+            <AppText style={styles.notaTexto}>
+              {mensual
+                ? 'Muy pronto podrás programar tu donación mensual desde aquí.'
+                : 'Terminarás el pago en la página segura de Wompi y volverás a la app.'}
+            </AppText>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -325,5 +356,19 @@ const styles = StyleSheet.create({
   },
   boton: {
     marginTop: 28,
+  },
+  nota: {
+    marginTop: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  notaTexto: {
+    flexShrink: 1,
+    fontSize: 12,
+    lineHeight: 17,
+    textAlign: 'center',
+    color: colors.textSecondary,
   },
 });
