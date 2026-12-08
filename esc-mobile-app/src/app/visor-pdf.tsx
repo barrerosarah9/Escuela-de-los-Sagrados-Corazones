@@ -1,26 +1,18 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { AppText } from '../components/app-text';
 import { BackHeader } from '../components/back-header';
 import { Button } from '../components/button';
 import { EstadoMensaje } from '../components/estado-mensaje';
-import { FormAlert } from '../components/form-alert';
 import { obtenerContenidosPorId } from '../lib/oraciones-hoy';
-import { descargarPdf, htmlDelVisor, urlDelPdf, type ResultadoDescarga } from '../lib/pdf';
+import { htmlDelVisor, urlDelPdf } from '../lib/pdf';
 import { useCarga } from '../lib/use-carga';
 import { colors, fonts } from '../theme';
 
 const NO_DISPONIBLE = 'Este documento no está disponible en este momento. Intenta más tarde.';
-
-const AVISOS: Partial<Record<ResultadoDescarga, string>> = {
-  guardado: 'Listo. El PDF quedó guardado en tu dispositivo.',
-  no_disponible: NO_DISPONIBLE,
-  error: 'No pudimos descargar el PDF. Revisa tu conexión e inténtalo de nuevo.',
-};
 
 async function cargarPdf(contenidoId: number | null) {
   if (!contenidoId) return null;
@@ -28,7 +20,7 @@ async function cargarPdf(contenidoId: number | null) {
   if (!contenido?.pdf_path) return null;
   const url = await urlDelPdf(contenido.pdf_path);
   if (!url) return null;
-  return { nombre: contenido.nombre, ruta: contenido.pdf_path, url };
+  return { nombre: contenido.nombre, url };
 }
 
 export default function VisorPdfScreen() {
@@ -39,8 +31,6 @@ export default function VisorPdfScreen() {
   const [mostrando, setMostrando] = useState(false);
   const [fallo, setFallo] = useState(false);
   const [paginas, setPaginas] = useState<number | null>(null);
-  const [descargando, setDescargando] = useState(false);
-  const [aviso, setAviso] = useState<ResultadoDescarga | null>(null);
 
   const recibir = (evento: WebViewMessageEvent) => {
     try {
@@ -62,17 +52,8 @@ export default function VisorPdfScreen() {
     carga.reintentar();
   };
 
-  const descargar = async () => {
-    if (!carga.datos || descargando) return;
-    setDescargando(true);
-    setAviso(null);
-    setAviso(await descargarPdf(carga.datos.ruta, carga.datos.nombre));
-    setDescargando(false);
-  };
-
   const sinDocumento = carga.estado === 'listo' && !carga.datos;
   const conError = carga.estado === 'error' || sinDocumento || fallo;
-  const mensajeAviso = aviso ? AVISOS[aviso] : undefined;
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
@@ -109,6 +90,7 @@ export default function VisorPdfScreen() {
               javaScriptEnabled
               setBuiltInZoomControls
               setDisplayZoomControls={false}
+              allowsLinkPreview={false}
               style={styles.webview}
             />
           ) : null}
@@ -120,29 +102,6 @@ export default function VisorPdfScreen() {
           )}
         </View>
       )}
-
-      {carga.datos && !fallo ? (
-        <View style={styles.barra}>
-          {mensajeAviso ? (
-            <FormAlert
-              icon={aviso === 'guardado' ? 'checkmark-circle-outline' : 'alert-circle-outline'}
-              message={mensajeAviso}
-            />
-          ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ busy: descargando, disabled: descargando }}
-            disabled={descargando}
-            onPress={() => void descargar()}
-            style={({ pressed }) => [styles.descargar, pressed && styles.presionado]}
-          >
-            <Ionicons name="download-outline" size={20} color={colors.white} />
-            <AppText style={styles.descargarTexto}>
-              {descargando ? 'Descargando…' : 'Descargar'}
-            </AppText>
-          </Pressable>
-        </View>
-      ) : null}
     </SafeAreaView>
   );
 }
@@ -154,22 +113,22 @@ const styles = StyleSheet.create({
   },
   titulo: {
     gap: 4,
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingBottom: 12,
   },
   nombre: {
     fontFamily: fonts.serif,
     fontSize: 24,
-    lineHeight: 27,
+    lineHeight: 28,
     color: colors.text,
   },
   visor: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   webview: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   cargando: {
     position: 'absolute',
@@ -180,31 +139,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    backgroundColor: colors.surface,
-  },
-  barra: {
-    gap: 10,
-    paddingHorizontal: 24,
-    paddingTop: 12,
-    paddingBottom: 8,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  descargar: {
-    minHeight: 50,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderRadius: 17,
-    backgroundColor: colors.primary,
-  },
-  presionado: {
-    transform: [{ scale: 0.98 }],
-  },
-  descargarTexto: {
-    fontFamily: fonts.sansBold,
-    fontSize: 15,
-    color: colors.white,
+    backgroundColor: colors.surfaceMuted,
   },
 });

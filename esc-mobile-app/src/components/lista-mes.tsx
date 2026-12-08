@@ -31,7 +31,7 @@ export function ListaMes() {
 const styles = StyleSheet.create({
   lista: {
     gap: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 20,
     paddingTop: 20,
   },
 });

@@ -16,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../../components/app-text';
 import { BackHeader } from '../../components/back-header';
 import { Button } from '../../components/button';
+import { Logo } from '../../components/logo';
 import { SelectorFrecuencia } from '../../components/selector-frecuencia';
 import {
   FRECUENCIA_POR_DEFECTO,
@@ -102,7 +103,7 @@ export default function DonarScreen() {
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
-      <BackHeader />
+      <BackHeader derecha={<Logo />} />
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           ref={scrollRef}
@@ -149,7 +150,7 @@ export default function DonarScreen() {
           </View>
 
           <View style={styles.otro}>
-            <AppText variant="label">Otro monto</AppText>
+            <AppText style={styles.etiquetaOtro}>Otro monto</AppText>
             <Pressable
               onPress={() => otroRef.current?.focus()}
               style={[
@@ -181,9 +182,7 @@ export default function DonarScreen() {
             {error ? (
               <View style={styles.error} accessibilityLiveRegion="polite">
                 <Ionicons name="alert-circle-outline" size={14} color={colors.primary} />
-                <AppText variant="caption" color={colors.primary} style={styles.errorTexto}>
-                  {MENSAJES_ERROR_MONTO[error]}
-                </AppText>
+                <AppText style={styles.errorTexto}>{MENSAJES_ERROR_MONTO[error]}</AppText>
               </View>
             ) : null}
           </View>
@@ -215,22 +214,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   contenido: {
-    paddingHorizontal: 24,
-    paddingTop: 16,
+    paddingHorizontal: 20,
+    paddingTop: 8,
     paddingBottom: 32,
   },
   titulo: {
     marginTop: 8,
     marginBottom: 14,
     fontFamily: fonts.serif,
-    fontSize: 39,
+    fontSize: 36,
     lineHeight: 40,
-    letterSpacing: -1.3,
+    letterSpacing: -1.2,
     color: colors.text,
   },
   descripcion: {
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 21,
     color: colors.textSecondary,
   },
   subtitulo: {
@@ -238,7 +237,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     fontFamily: fonts.serif,
     fontSize: 23,
-    lineHeight: 25,
+    lineHeight: 26,
     letterSpacing: -0.6,
     color: colors.text,
   },
@@ -251,46 +250,50 @@ const styles = StyleSheet.create({
     height: 52,
     borderRadius: radius.input,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.white,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sugeridoElegido: {
     borderWidth: 2,
     borderColor: colors.primary,
-    backgroundColor: 'rgba(161, 30, 33, 0.06)',
+    backgroundColor: colors.primarySoft,
   },
   sugeridoTexto: {
     fontFamily: fonts.sansBold,
-    fontSize: 14,
+    fontSize: 15,
   },
   presionado: {
     transform: [{ scale: 0.98 }],
   },
   otro: {
-    marginTop: 13,
-    gap: 7,
+    marginTop: 14,
+    gap: 6,
+  },
+  etiquetaOtro: {
+    fontFamily: fonts.sansMedium,
+    fontSize: 14,
+    color: colors.text,
   },
   campo: {
     height: 54,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     borderRadius: radius.input,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.white,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
   campoActivo: {
-    borderWidth: 2,
-    borderColor: colors.primary,
+    borderWidth: 1.5,
+    borderColor: colors.blue,
   },
   campoError: {
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: colors.primary,
-    backgroundColor: colors.errorSoft,
   },
   signo: {
     fontFamily: fonts.sansBold,
@@ -306,18 +309,19 @@ const styles = StyleSheet.create({
   },
   moneda: {
     fontFamily: fonts.sansBold,
-    fontSize: 11,
+    fontSize: 12,
     color: colors.textSecondary,
   },
   error: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
   },
   errorTexto: {
     flex: 1,
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.primary,
   },
   boton: {
     marginTop: 28,

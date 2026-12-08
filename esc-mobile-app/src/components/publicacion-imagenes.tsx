@@ -61,7 +61,7 @@ export function PublicacionImagenes({ publicacionId, rutas }: Props) {
         </ScrollView>
       )}
       {varias && (
-        <View style={styles.contador} pointerEvents="none">
+        <View style={styles.contador}>
           <AppText variant="caption" color={colors.white}>
             {`${indice + 1}/${rutas.length}`}
           </AppText>
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
     overflow: 'hidden',
   },
   contador: {
@@ -88,6 +88,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: 'rgba(25, 14, 14, 0.6)',
+    backgroundColor: colors.overlay,
+    pointerEvents: 'none',
   },
 });

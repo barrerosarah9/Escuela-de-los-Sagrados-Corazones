@@ -59,6 +59,7 @@ export function ListaSemana() {
     <View style={styles.lista}>
       {hayHabilitada ? null : (
         <FormAlert
+          tono="info"
           icon="time-outline"
           message="El oficio de hoy todavía no está disponible. Vuelve a intentarlo más tarde."
         />
@@ -91,7 +92,7 @@ export function ListaSemana() {
 const styles = StyleSheet.create({
   lista: {
     gap: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 20,
     paddingTop: 20,
   },
 });

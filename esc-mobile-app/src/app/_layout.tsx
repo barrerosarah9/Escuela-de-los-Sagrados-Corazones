@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { FranjaSuperior } from '../components/franja-bandera';
 import { useNavegacionDesdeAvisos } from '../lib/navegacion-avisos';
 import { activarNotificaciones } from '../lib/notificaciones';
 import { SessionProvider, useSession } from '../lib/session';
@@ -28,6 +29,7 @@ export default function RootLayout() {
   return (
     <SessionProvider>
       <RootNavigator fontsReady={loaded || Boolean(error)} />
+      <FranjaSuperior />
       <StatusBar style="dark" />
     </SessionProvider>
   );

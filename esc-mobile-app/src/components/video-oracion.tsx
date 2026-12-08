@@ -54,7 +54,7 @@ export function VideoOracion({ enlace, titulo }: Props) {
         ) : null}
         <View style={styles.velo} />
         <View style={[styles.boton, !id && styles.botonApagado]}>
-          <Ionicons name={abriendo ? 'hourglass-outline' : 'play'} size={28} color={colors.text} />
+          <Ionicons name={abriendo ? 'hourglass-outline' : 'play'} size={28} color={colors.white} />
         </View>
         <View style={styles.etiqueta}>
           <Ionicons name="logo-youtube" size={14} color={colors.white} />
@@ -79,8 +79,8 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   video: {
-    height: 200,
-    borderRadius: radius.card,
+    height: 190,
+    borderRadius: 16,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -95,35 +95,35 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(25, 14, 14, 0.35)',
+    backgroundColor: colors.overlay,
+    opacity: 0.5,
   },
   boton: {
     width: 64,
     height: 64,
-    borderRadius: 32,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.accent,
-    boxShadow: '0px 8px 22px rgba(25, 14, 14, 0.3)',
+    backgroundColor: colors.primary,
   },
   botonApagado: {
     opacity: 0.5,
   },
   etiqueta: {
     position: 'absolute',
-    left: 14,
-    bottom: 14,
+    left: 12,
+    bottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: 'rgba(25, 14, 14, 0.65)',
+    borderRadius: radius.pill,
+    backgroundColor: colors.overlay,
   },
   etiquetaTexto: {
     fontFamily: fonts.sansBold,
-    fontSize: 11,
+    fontSize: 12,
     color: colors.white,
   },
 });

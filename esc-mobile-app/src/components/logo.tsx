@@ -1,89 +1,60 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
+import logoEscuela from '../../assets/marca/logo-escuela.png';
 import { colors, fonts } from '../theme';
 import { AppText } from './app-text';
 
+const NOMBRE_COMPLETO = 'Escuela de los Sagrados Corazones de Jesús y de María';
+
 type Props = {
-  size?: 'compact' | 'full';
+  tamano?: number;
+  conNombre?: boolean;
 };
 
-export function Logo({ size = 'compact' }: Props) {
-  const full = size === 'full';
+export function Logo({ tamano = 44, conNombre = false }: Props) {
+  const imagen = (
+    <Image
+      source={logoEscuela}
+      style={{ width: tamano, height: tamano }}
+      contentFit="contain"
+      accessible={!conNombre}
+      accessibilityLabel={`Logo de la ${NOMBRE_COMPLETO}`}
+    />
+  );
+
+  if (!conNombre) return imagen;
 
   return (
-    <View
-      accessible
-      accessibilityLabel="Escuela de los Sagrados Corazones de Jesús y de María"
-      style={[styles.logo, full ? styles.logoFull : styles.logoCompact]}
-    >
-      <View style={[styles.mark, full ? styles.markFull : styles.markCompact]}>
-        <MaterialCommunityIcons name="church" size={full ? 36 : 22} color={colors.white} />
+    <View style={styles.conNombre} accessible accessibilityLabel={NOMBRE_COMPLETO}>
+      {imagen}
+      <View style={styles.textos}>
+        <AppText style={styles.nombre}>Escuela de los Sagrados Corazones</AppText>
+        <AppText style={styles.subtitulo}>de Jesús y de María</AppText>
       </View>
-      {full ? (
-        <View style={styles.fullText}>
-          <AppText style={styles.prefix}>ESCUELA DE LOS</AppText>
-          <AppText style={styles.nameFull}>Sagrados Corazones</AppText>
-          <AppText style={styles.suffix}>DE JESÚS Y DE MARÍA</AppText>
-        </View>
-      ) : (
-        <AppText style={styles.nameCompact}>Escuela de los Sagrados Corazones</AppText>
-      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  logo: {
-    flexDirection: 'row',
+  conNombre: {
     alignItems: 'center',
+    gap: 20,
   },
-  logoFull: {
-    gap: 13,
-  },
-  logoCompact: {
-    gap: 8,
-  },
-  mark: {
-    backgroundColor: colors.primary,
+  textos: {
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 6,
   },
-  markFull: {
-    width: 67,
-    height: 67,
-    borderRadius: 34,
-  },
-  markCompact: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-  },
-  fullText: {
-    maxWidth: 245,
-  },
-  prefix: {
-    fontFamily: fonts.sansBold,
-    fontSize: 7,
-    letterSpacing: 0.84,
-    color: colors.primary,
-    marginBottom: 4,
-  },
-  nameFull: {
+  nombre: {
     fontFamily: fonts.serif,
-    fontSize: 25,
-    lineHeight: 26,
-    color: colors.primary,
+    fontSize: 30,
+    lineHeight: 35,
+    letterSpacing: -0.5,
+    textAlign: 'center',
+    color: colors.text,
   },
-  suffix: {
-    fontFamily: fonts.sansBold,
-    fontSize: 7,
-    letterSpacing: 1.26,
-    marginTop: 4,
-  },
-  nameCompact: {
-    fontFamily: fonts.serif,
-    fontSize: 13,
-    letterSpacing: -0.26,
-    color: colors.primary,
+  subtitulo: {
+    fontFamily: fonts.sans,
+    fontSize: 16,
+    color: colors.textSecondary,
   },
 });

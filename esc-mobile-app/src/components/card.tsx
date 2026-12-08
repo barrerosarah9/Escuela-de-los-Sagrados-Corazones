@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, radius, shadows } from '../theme';
+import { colors, radius } from '../theme';
 
-type Variant = 'surface' | 'accent' | 'primary' | 'sky';
+type Variant = 'surface' | 'accent' | 'primary' | 'sky' | 'blue';
 
 type Props = {
   variant?: Variant;
@@ -45,10 +45,9 @@ const styles = StyleSheet.create({
 
 const variantStyles = StyleSheet.create({
   surface: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    boxShadow: shadows.card,
   },
   accent: {
     backgroundColor: colors.accent,
@@ -57,6 +56,9 @@ const variantStyles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   sky: {
-    backgroundColor: colors.sky,
+    backgroundColor: colors.blueLight,
+  },
+  blue: {
+    backgroundColor: colors.blue,
   },
 });

@@ -11,7 +11,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 import { abrirSeccion, diaDeHoy, type ClaveSeccion } from '../lib/secciones-oracion';
-import { colors, fonts, shadows } from '../theme';
+import { colors, decor, fonts, radius } from '../theme';
 import { AppText } from './app-text';
 
 type Destacado = {
@@ -22,8 +22,6 @@ type Destacado = {
   icono: ComponentProps<typeof Ionicons>['name'];
   fondo: string;
 };
-
-const AZUL_OSCURO = '#315F7E';
 
 export function DestacadosInicio() {
   const dia = diaDeHoy();
@@ -46,7 +44,7 @@ export function DestacadosInicio() {
       titulo: `Santifica tu ${dia.nombre}`,
       descripcion: dia.oficio,
       icono: 'calendar-outline',
-      fondo: AZUL_OSCURO,
+      fondo: colors.primary,
     },
   ];
 
@@ -131,21 +129,20 @@ export function DestacadosInicio() {
 
 const styles = StyleSheet.create({
   contenedor: {
-    paddingTop: 16,
+    paddingTop: 8,
   },
   encabezado: {
     gap: 4,
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingBottom: 14,
   },
   marco: {
-    marginHorizontal: 14,
-    borderRadius: 28,
+    marginHorizontal: 20,
+    borderRadius: radius.card,
     overflow: 'hidden',
-    boxShadow: shadows.card,
   },
   tarjeta: {
-    height: 220,
+    height: 200,
     overflow: 'hidden',
   },
   presionada: {
@@ -159,9 +156,8 @@ const styles = StyleSheet.create({
     top: -90,
     borderRadius: 110,
     borderWidth: 1,
-    borderColor: 'rgba(224, 188, 88, 0.3)',
-    boxShadow:
-      '0px 0px 0px 28px rgba(224, 188, 88, 0.06), 0px 0px 0px 56px rgba(224, 188, 88, 0.035)',
+    pointerEvents: 'none',
+    ...decor.anillosDorados,
   },
   textos: {
     position: 'absolute',
@@ -172,10 +168,10 @@ const styles = StyleSheet.create({
   },
   etiqueta: {
     fontFamily: fonts.sansBold,
-    fontSize: 9,
-    letterSpacing: 1.4,
+    fontSize: 11,
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
-    color: colors.accent,
+    color: colors.textOnDark,
   },
   titulo: {
     fontFamily: fonts.serif,
@@ -186,9 +182,9 @@ const styles = StyleSheet.create({
   },
   descripcion: {
     fontFamily: fonts.sans,
-    fontSize: 12,
-    lineHeight: 16,
-    color: 'rgba(255, 255, 255, 0.8)',
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textOnDark,
   },
   icono: {
     position: 'absolute',
@@ -200,7 +196,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.accent,
-    boxShadow: '0px 8px 22px rgba(25, 14, 14, 0.22)',
   },
   puntos: {
     height: 30,
@@ -213,7 +208,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: 'rgba(25, 14, 14, 0.2)',
+    backgroundColor: colors.borderStrong,
   },
   puntoActivo: {
     width: 20,

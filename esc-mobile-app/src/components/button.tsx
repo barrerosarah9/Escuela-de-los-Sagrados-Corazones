@@ -9,9 +9,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { colors, fonts, radius, shadows } from '../theme';
+import { colors, fonts, radius } from '../theme';
 
-type Variant = 'primary' | 'secondary' | 'accent' | 'social';
+type Variant = 'primary' | 'secondary' | 'accent' | 'social' | 'danger';
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   title: string;
@@ -23,9 +23,10 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
 
 const textColor: Record<Variant, string> = {
   primary: colors.white,
-  secondary: colors.primary,
+  secondary: colors.blue,
   accent: colors.text,
   social: colors.text,
+  danger: colors.primary,
 };
 
 export function Button({
@@ -48,7 +49,7 @@ export function Button({
         styles.base,
         variantStyles[variant],
         pressed && styles.pressed,
-        pressed && variant === 'primary' && styles.primaryPressed,
+        pressed && pressedStyles[variant],
         isDisabled && styles.disabled,
         style,
       ]}
@@ -59,7 +60,7 @@ export function Button({
       ) : (
         <View style={styles.content}>
           {icon}
-          <Text style={[styles.label, { color: textColor[variant] }]}>{title}</Text>
+          <Text style={[labelStyles[variant], { color: textColor[variant] }]}>{title}</Text>
         </View>
       )}
     </Pressable>
@@ -77,17 +78,10 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-  },
-  label: {
-    fontFamily: fonts.sansBold,
-    fontSize: 15,
+    gap: 10,
   },
   pressed: {
     transform: [{ scale: 0.98 }],
-  },
-  primaryPressed: {
-    backgroundColor: colors.primaryDark,
   },
   disabled: {
     opacity: 0.5,
@@ -97,23 +91,53 @@ const styles = StyleSheet.create({
 const variantStyles = StyleSheet.create({
   primary: {
     backgroundColor: colors.primary,
-    boxShadow: shadows.primaryButton,
   },
   secondary: {
-    backgroundColor: 'transparent',
+    backgroundColor: colors.white,
     borderWidth: 1.5,
-    borderColor: colors.primary,
+    borderColor: colors.blue,
   },
   accent: {
     alignSelf: 'flex-start',
-    minHeight: 44,
-    paddingHorizontal: 18,
+    minHeight: 46,
+    paddingHorizontal: 20,
+    borderRadius: radius.input,
     backgroundColor: colors.accent,
   },
   social: {
-    minHeight: 50,
     backgroundColor: colors.white,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
   },
+  danger: {
+    backgroundColor: colors.white,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+  },
+});
+
+const pressedStyles = StyleSheet.create({
+  primary: {
+    backgroundColor: colors.primaryDark,
+  },
+  secondary: {
+    backgroundColor: colors.blueLight,
+  },
+  accent: {
+    opacity: 0.85,
+  },
+  social: {
+    backgroundColor: colors.background,
+  },
+  danger: {
+    backgroundColor: colors.primarySoft,
+  },
+});
+
+const labelStyles = StyleSheet.create({
+  primary: { fontFamily: fonts.sansSemiBold, fontSize: 17 },
+  secondary: { fontFamily: fonts.sansSemiBold, fontSize: 17 },
+  accent: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
+  social: { fontFamily: fonts.sansMedium, fontSize: 16 },
+  danger: { fontFamily: fonts.sansSemiBold, fontSize: 16 },
 });

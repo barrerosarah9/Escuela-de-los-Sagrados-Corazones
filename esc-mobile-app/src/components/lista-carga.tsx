@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { radius } from '../theme';
 import { Skeleton } from './skeleton';
 
 type Props = {
@@ -14,7 +15,7 @@ export function ListaCarga({ filas = 5 }: Props) {
       accessibilityLabel="Cargando oraciones"
     >
       {Array.from({ length: filas }, (_, indice) => (
-        <Skeleton key={indice} height={72} radius={20} />
+        <Skeleton key={indice} height={64} radius={radius.row} />
       ))}
     </View>
   );
@@ -23,7 +24,7 @@ export function ListaCarga({ filas = 5 }: Props) {
 const styles = StyleSheet.create({
   lista: {
     gap: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 20,
     paddingTop: 20,
   },
 });

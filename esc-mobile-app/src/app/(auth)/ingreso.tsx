@@ -193,9 +193,11 @@ export default function IngresoScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.heading}>
-            <Logo />
-            <AppText style={styles.title}>Qué alegría verte</AppText>
-            <AppText color={colors.textSecondary}>Inicia sesión para continuar tu camino.</AppText>
+            <Logo tamano={112} />
+            <AppText style={styles.title} accessibilityRole="header">
+              Qué alegría verte
+            </AppText>
+            <AppText style={styles.subtitle}>Inicia sesión para continuar tu camino.</AppText>
           </View>
 
           <View style={styles.form}>
@@ -312,27 +314,35 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   heading: {
-    marginTop: spacing.sm,
+    alignItems: 'center',
+    gap: 10,
   },
   title: {
-    marginTop: 30,
-    marginBottom: 10,
+    marginTop: 6,
     fontFamily: fonts.serif,
-    fontSize: 40,
-    lineHeight: 42,
-    letterSpacing: -1.4,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.8,
+    textAlign: 'center',
+    color: colors.text,
+  },
+  subtitle: {
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: 'center',
+    color: colors.textSecondary,
   },
   form: {
     marginTop: 28,
-    gap: 17,
+    gap: 16,
   },
   passwordBlock: {
     gap: 10,
   },
   forgotLink: {
     alignSelf: 'flex-end',
-    fontFamily: fonts.sansBold,
-    fontSize: 12,
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 14,
     color: colors.link,
   },
   divider: {
@@ -346,7 +356,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.border,
   },
   dividerText: {
-    fontSize: 11,
+    fontSize: 13,
   },
   socialRow: {
     flexDirection: 'row',
@@ -357,13 +367,13 @@ const styles = StyleSheet.create({
   },
   switchCopy: {
     marginTop: spacing.xs,
-    fontSize: 12,
+    fontSize: 15,
     textAlign: 'center',
     color: colors.textSecondary,
   },
   switchLink: {
     fontFamily: fonts.sansBold,
-    fontSize: 12,
+    fontSize: 15,
     color: colors.primary,
   },
 });

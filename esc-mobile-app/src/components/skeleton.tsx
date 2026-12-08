@@ -41,6 +41,6 @@ export function Skeleton({ width = '100%', height, radius = 8, style }: Props) {
 
 const styles = StyleSheet.create({
   bloque: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
 });

@@ -14,8 +14,6 @@ type Props = {
   onPress: () => void;
 };
 
-const AZUL_ICONO = '#315F7E';
-
 export function MenuRow({
   icon,
   title,
@@ -35,16 +33,12 @@ export function MenuRow({
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed, disabled && styles.disabled]}
     >
-      <View style={[styles.icon, peligro && styles.iconDanger]}>
-        <Ionicons name={icon} size={19} color={peligro ? colors.primary : AZUL_ICONO} />
+      <View style={styles.icon}>
+        <Ionicons name={icon} size={20} color={peligro ? colors.primary : colors.blue} />
       </View>
       <View style={styles.texts}>
         <AppText style={[styles.title, peligro && styles.titleDanger]}>{title}</AppText>
-        {description ? (
-          <AppText variant="caption" style={styles.description}>
-            {description}
-          </AppText>
-        ) : null}
+        {description ? <AppText style={styles.description}>{description}</AppText> : null}
       </View>
       {showChevron ? (
         <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
@@ -59,47 +53,45 @@ export function MenuSeparator() {
 
 const styles = StyleSheet.create({
   row: {
+    minHeight: 54,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    paddingVertical: 14,
+    gap: 12,
+    paddingVertical: 12,
     paddingHorizontal: 16,
   },
   pressed: {
-    backgroundColor: 'rgba(25, 14, 14, 0.04)',
+    backgroundColor: colors.background,
   },
   disabled: {
     opacity: 0.5,
   },
   icon: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 24,
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.skyLight,
-  },
-  iconDanger: {
-    backgroundColor: colors.errorSoft,
   },
   texts: {
     flex: 1,
     gap: 2,
   },
   title: {
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 15,
+    fontFamily: fonts.sans,
+    fontSize: 16,
     color: colors.text,
   },
   titleDanger: {
+    fontFamily: fonts.sansSemiBold,
     color: colors.primary,
   },
   description: {
+    fontFamily: fonts.sans,
+    fontSize: 12,
+    lineHeight: 16,
     color: colors.textSecondary,
   },
   separator: {
     height: 1,
-    marginLeft: 68,
+    marginLeft: 52,
     backgroundColor: colors.border,
   },
 });

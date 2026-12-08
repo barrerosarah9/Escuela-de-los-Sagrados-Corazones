@@ -11,7 +11,11 @@ import Animated, {
 } from 'react-native-reanimated';
 import { colors } from '../theme';
 
-export function PuntoEnVivo() {
+type Props = {
+  color?: string;
+};
+
+export function PuntoEnVivo({ color = colors.primary }: Props) {
   const reducirMovimiento = useReducedMotion();
   const opacidad = useSharedValue(1);
 
@@ -27,7 +31,7 @@ export function PuntoEnVivo() {
 
   return (
     <Animated.View
-      style={[styles.punto, estiloAnimado]}
+      style={[styles.punto, { backgroundColor: color }, estiloAnimado]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     />
@@ -39,6 +43,5 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.primary,
   },
 });

@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
     paddingVertical: 10,
-    paddingHorizontal: 17,
+    paddingHorizontal: 20,
   },
   cuerpo: {
     flex: 1,

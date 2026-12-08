@@ -4,6 +4,7 @@ import { useCallback, useState, type ComponentProps } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '../../components/app-text';
 import { Avatar } from '../../components/avatar';
+import { Button } from '../../components/button';
 import { EstadoError } from '../../components/estado-error';
 import { MenuRow, MenuSeparator } from '../../components/menu-row';
 import { PerfilSkeleton } from '../../components/perfil-skeleton';
@@ -11,7 +12,7 @@ import { cerrarSesion, confirmarCierreDeSesion } from '../../lib/cerrar-sesion';
 import { obtenerPerfil, type Perfil } from '../../lib/perfil';
 import { obtenerResumenRacha, type ResumenRacha } from '../../lib/racha';
 import { useSession } from '../../lib/session';
-import { colors, fonts, spacing } from '../../theme';
+import { colors, fonts, radius } from '../../theme';
 
 const MESES = [
   'enero',
@@ -41,11 +42,6 @@ function textoDias(dias: number) {
   return dias === 1 ? '1 día' : `${dias} días`;
 }
 
-function textoRacha(dias: number) {
-  if (dias === 0) return '0 días · Empieza hoy tu racha';
-  return dias === 1 ? '1 día seguido' : `${dias} días seguidos`;
-}
-
 function proximamente(opcion: string) {
   Alert.alert('Disponible pronto', `${opcion} estará disponible en una próxima versión.`);
 }
@@ -53,13 +49,54 @@ function proximamente(opcion: string) {
 function FilaDato({ icon, label, value }: { icon: IconoDato; label: string; value: string }) {
   return (
     <View style={styles.dato}>
-      <Ionicons name={icon} size={18} color={colors.link} />
+      <Ionicons name={icon} size={18} color={colors.blue} />
       <View style={styles.datoTextos}>
         <AppText variant="caption" color={colors.textSecondary}>
           {label}
         </AppText>
         <AppText style={styles.datoValor}>{value}</AppText>
       </View>
+    </View>
+  );
+}
+
+function Racha({ racha }: { racha: ResumenRacha | null }) {
+  if (racha === null) {
+    return (
+      <View style={[styles.estadistica, styles.estadisticaAmarilla]}>
+        <AppText style={styles.estadisticaEtiqueta}>Racha de oración</AppText>
+        <AppText style={styles.estadisticaPendiente}>No disponible por ahora</AppText>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.racha}>
+      <View style={styles.estadisticas}>
+        <View
+          style={[styles.estadistica, styles.estadisticaAmarilla]}
+          accessible
+          accessibilityLabel={`Racha actual: ${textoDias(racha.actual)}`}
+        >
+          <AppText style={styles.estadisticaEtiqueta}>Racha actual</AppText>
+          <AppText style={styles.estadisticaValor}>{textoDias(racha.actual)}</AppText>
+        </View>
+        <View
+          style={[styles.estadistica, styles.estadisticaAzul]}
+          accessible
+          accessibilityLabel={`Mejor racha: ${textoDias(racha.mejor)}`}
+        >
+          <AppText style={[styles.estadisticaEtiqueta, styles.textoAzul]}>Mejor racha</AppText>
+          <AppText style={[styles.estadisticaValor, styles.textoAzul]}>
+            {textoDias(racha.mejor)}
+          </AppText>
+        </View>
+      </View>
+      {racha.actual === 0 ? (
+        <AppText style={styles.ayudaRacha}>
+          Abre una oración de Santifica el día para empezar tu racha.
+        </AppText>
+      ) : null}
     </View>
   );
 }
@@ -165,26 +202,7 @@ export default function PerfilScreen() {
 
       {perfil ? (
         <>
-          <View style={styles.racha}>
-            <View style={styles.rachaIcono}>
-              <Ionicons name="flame" size={22} color={colors.primary} />
-            </View>
-            <View style={styles.datoTextos}>
-              <AppText variant="caption" color={colors.textSecondary}>
-                Racha de oración
-              </AppText>
-              <AppText style={styles.rachaTexto}>
-                {racha === null ? 'No disponible por ahora' : textoRacha(racha.actual)}
-              </AppText>
-              {racha !== null ? (
-                <AppText variant="caption" color={colors.textSecondary}>
-                  {racha.mejor === 0
-                    ? 'Abre una oración de Santifica el día para empezar.'
-                    : `Mejor racha: ${textoDias(racha.mejor)}`}
-                </AppText>
-              ) : null}
-            </View>
-          </View>
+          <Racha racha={racha} />
 
           <View style={styles.section}>
             <AppText variant="eyebrow">Datos básicos</AppText>
@@ -246,16 +264,13 @@ export default function PerfilScreen() {
         </View>
       </View>
 
-      <View style={styles.card}>
-        <MenuRow
-          icon="log-out-outline"
-          title={cerrando ? 'Cerrando sesión…' : 'Cerrar sesión'}
-          tone="danger"
-          showChevron={false}
-          disabled={cerrando}
-          onPress={salir}
-        />
-      </View>
+      <Button
+        title={cerrando ? 'Cerrando sesión…' : 'Cerrar sesión'}
+        variant="danger"
+        icon={<Ionicons name="log-out-outline" size={20} color={colors.primary} />}
+        disabled={cerrando}
+        onPress={salir}
+      />
     </ScrollView>
   );
 }
@@ -266,18 +281,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.xxl,
-    gap: spacing.xl,
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 32,
+    gap: 24,
   },
   header: {
     alignItems: 'center',
     gap: 6,
   },
   avatar: {
-    marginBottom: spacing.sm,
-    boxShadow: '0px 0px 0px 8px rgba(161, 30, 33, 0.08)',
+    marginBottom: 8,
+    borderWidth: 3,
+    borderColor: colors.accent,
   },
   name: {
     fontFamily: fonts.serif,
@@ -285,28 +301,51 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     letterSpacing: -0.8,
     textAlign: 'center',
+    color: colors.text,
   },
   racha: {
+    gap: 8,
+  },
+  estadisticas: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
+    gap: 10,
+  },
+  estadistica: {
+    flex: 1,
+    gap: 2,
     paddingVertical: 14,
     paddingHorizontal: 16,
     borderRadius: 20,
-    backgroundColor: colors.accentLight,
   },
-  rachaIcono: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.white,
+  estadisticaAmarilla: {
+    backgroundColor: colors.accent,
   },
-  rachaTexto: {
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 17,
+  estadisticaAzul: {
+    backgroundColor: colors.blueLight,
+  },
+  estadisticaEtiqueta: {
+    fontFamily: fonts.sansMedium,
+    fontSize: 13,
     color: colors.text,
+  },
+  estadisticaValor: {
+    fontFamily: fonts.serif,
+    fontSize: 26,
+    lineHeight: 30,
+    color: colors.text,
+  },
+  estadisticaPendiente: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 15,
+    color: colors.text,
+  },
+  textoAzul: {
+    color: colors.blue,
+  },
+  ayudaRacha: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSecondary,
   },
   section: {
     gap: 10,
@@ -316,10 +355,10 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   card: {
-    borderRadius: 20,
+    borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     overflow: 'hidden',
   },
   dato: {

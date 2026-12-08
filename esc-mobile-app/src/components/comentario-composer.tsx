@@ -29,6 +29,7 @@ export function ComentarioComposer({ onEnviar, deshabilitado = false }: Props) {
   const [texto, setTexto] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<MotivoErrorComentario | null>(null);
+  const [enfocado, setEnfocado] = useState(false);
 
   const total = contarCaracteres(texto);
   const excedido = total > MAXIMO_CARACTERES_COMENTARIO;
@@ -77,13 +78,15 @@ export function ComentarioComposer({ onEnviar, deshabilitado = false }: Props) {
         <TextInput
           value={texto}
           onChangeText={cambiarTexto}
+          onFocus={() => setEnfocado(true)}
+          onBlur={() => setEnfocado(false)}
           placeholder="Escribe un comentario…"
           placeholderTextColor={colors.placeholder}
           accessibilityLabel="Comentario"
           multiline
           editable={!enviando && !deshabilitado}
           textAlignVertical="top"
-          style={[styles.campo, excedido && styles.campoExcedido]}
+          style={[styles.campo, enfocado && styles.campoEnfocado, excedido && styles.campoExcedido]}
         />
         <Pressable
           onPress={enviar}
@@ -119,12 +122,12 @@ export function ComentarioComposer({ onEnviar, deshabilitado = false }: Props) {
 const styles = StyleSheet.create({
   contenedor: {
     gap: 8,
-    paddingHorizontal: 17,
-    paddingTop: 10,
+    paddingHorizontal: 20,
+    paddingTop: 12,
     paddingBottom: 10,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
   },
   fila: {
     flexDirection: 'row',
@@ -133,54 +136,59 @@ const styles = StyleSheet.create({
   },
   campo: {
     flex: 1,
-    minHeight: 44,
+    minHeight: 46,
     maxHeight: 120,
     paddingHorizontal: 14,
     paddingTop: 12,
     paddingBottom: 12,
     borderRadius: radius.input,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     backgroundColor: colors.surface,
     fontFamily: fonts.sans,
-    fontSize: 14,
+    fontSize: 15,
     lineHeight: 20,
     color: colors.text,
   },
+  campoEnfocado: {
+    borderWidth: 1.5,
+    borderColor: colors.blue,
+  },
   campoExcedido: {
+    borderWidth: 1.5,
     borderColor: colors.primary,
   },
   boton: {
-    minWidth: 76,
-    height: 44,
+    minWidth: 80,
+    height: 46,
     paddingHorizontal: 16,
-    borderRadius: radius.pill,
+    borderRadius: radius.input,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.primary,
   },
   botonInactivo: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
   botonPresionado: {
     backgroundColor: colors.primaryDark,
   },
   textoBoton: {
-    fontFamily: fonts.sansBold,
-    fontSize: 13,
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 15,
     color: colors.white,
   },
   textoBotonInactivo: {
-    color: colors.placeholder,
+    color: colors.textSecondary,
   },
   reintentar: {
     fontFamily: fonts.sansBold,
-    fontSize: 12,
+    fontSize: 13,
     color: colors.link,
   },
   contador: {
     alignSelf: 'flex-end',
-    fontSize: 11,
+    fontSize: 12,
     color: colors.textSecondary,
   },
   contadorExcedido: {

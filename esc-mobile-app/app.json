@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "esc-mobile-app",
+    "name": "Escuela SC",
     "slug": "escuela-de-los-sagrados-corazones",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,17 +8,15 @@
     "scheme": "sagradoscorazones",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.sagradoscorazones.app"
     },
     "android": {
       "package": "com.sagradoscorazones.app",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FBF7EE"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -31,9 +29,14 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 288,
+          "resizeMode": "contain",
+          "backgroundColor": "#FBF7EE",
+          "dark": {
+            "image": "./assets/images/splash-icon.png",
+            "backgroundColor": "#FBF7EE"
+          }
         }
       ],
       "expo-status-bar",
@@ -57,8 +60,8 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/images/android-icon-monochrome.png",
-          "color": "#A11E21",
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#B5121B",
           "defaultChannel": "general"
         }
       ],

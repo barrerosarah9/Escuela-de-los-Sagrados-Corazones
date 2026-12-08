@@ -28,7 +28,7 @@ import {
 } from '../../lib/feed';
 import { obtenerPerfil } from '../../lib/perfil';
 import { useSession } from '../../lib/session';
-import { colors } from '../../theme';
+import { colors, fonts } from '../../theme';
 
 type Estado = 'cargando' | 'listo' | 'no_encontrada' | 'error';
 
@@ -211,7 +211,7 @@ export default function PublicacionScreen() {
             ListHeaderComponent={
               <View>
                 <PublicacionCard publicacion={publicacion} />
-                <AppText variant="label" style={styles.titulo} accessibilityRole="header">
+                <AppText style={styles.titulo} accessibilityRole="header">
                   Comentarios
                 </AppText>
               </View>
@@ -255,9 +255,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   titulo: {
-    paddingHorizontal: 17,
-    paddingTop: 14,
+    paddingHorizontal: 20,
+    paddingTop: 6,
     paddingBottom: 4,
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 15,
+    color: colors.text,
   },
   estadoLista: {
     paddingVertical: 28,
