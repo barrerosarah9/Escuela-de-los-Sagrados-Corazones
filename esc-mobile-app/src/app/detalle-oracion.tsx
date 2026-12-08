@@ -85,13 +85,7 @@ function TarjetaContenido({
       {contenido.youtube_url ? (
         <VideoOracion enlace={contenido.youtube_url} titulo={titulo} />
       ) : null}
-      {contenido.pdf_path ? (
-        <PdfOracion
-          contenidoId={contenido.id}
-          ruta={contenido.pdf_path}
-          nombre={contenido.nombre}
-        />
-      ) : null}
+      {contenido.pdf_path ? <PdfOracion contenidoId={contenido.id} /> : null}
       {contenido.imagen_path ? (
         <Formato icono="image-outline" titulo="Imagen de la oración" />
       ) : null}

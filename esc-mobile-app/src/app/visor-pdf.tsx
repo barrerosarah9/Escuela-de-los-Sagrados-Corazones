@@ -1,4 +1,3 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -8,19 +7,12 @@ import { AppText } from '../components/app-text';
 import { BackHeader } from '../components/back-header';
 import { Button } from '../components/button';
 import { EstadoMensaje } from '../components/estado-mensaje';
-import { FormAlert } from '../components/form-alert';
 import { obtenerContenidosPorId } from '../lib/oraciones-hoy';
-import { descargarPdf, htmlDelVisor, urlDelPdf, type ResultadoDescarga } from '../lib/pdf';
+import { htmlDelVisor, urlDelPdf } from '../lib/pdf';
 import { useCarga } from '../lib/use-carga';
 import { colors, fonts } from '../theme';
 
 const NO_DISPONIBLE = 'Este documento no está disponible en este momento. Intenta más tarde.';
-
-const AVISOS: Partial<Record<ResultadoDescarga, string>> = {
-  guardado: 'Listo. El PDF quedó guardado en tu dispositivo.',
-  no_disponible: NO_DISPONIBLE,
-  error: 'No pudimos descargar el PDF. Revisa tu conexión e inténtalo de nuevo.',
-};
 
 async function cargarPdf(contenidoId: number | null) {
   if (!contenidoId) return null;
@@ -28,7 +20,7 @@ async function cargarPdf(contenidoId: number | null) {
   if (!contenido?.pdf_path) return null;
   const url = await urlDelPdf(contenido.pdf_path);
   if (!url) return null;
-  return { nombre: contenido.nombre, ruta: contenido.pdf_path, url };
+  return { nombre: contenido.nombre, url };
 }
 
 export default function VisorPdfScreen() {
@@ -39,8 +31,6 @@ export default function VisorPdfScreen() {
   const [mostrando, setMostrando] = useState(false);
   const [fallo, setFallo] = useState(false);
   const [paginas, setPaginas] = useState<number | null>(null);
-  const [descargando, setDescargando] = useState(false);
-  const [aviso, setAviso] = useState<ResultadoDescarga | null>(null);
 
   const recibir = (evento: WebViewMessageEvent) => {
     try {
@@ -62,17 +52,8 @@ export default function VisorPdfScreen() {
     carga.reintentar();
   };
 
-  const descargar = async () => {
-    if (!carga.datos || descargando) return;
-    setDescargando(true);
-    setAviso(null);
-    setAviso(await descargarPdf(carga.datos.ruta, carga.datos.nombre));
-    setDescargando(false);
-  };
-
   const sinDocumento = carga.estado === 'listo' && !carga.datos;
   const conError = carga.estado === 'error' || sinDocumento || fallo;
-  const mensajeAviso = aviso ? AVISOS[aviso] : undefined;
 
   return (
     <SafeAreaView style={styles.pantalla} edges={['top', 'left', 'right', 'bottom']}>
@@ -109,6 +90,7 @@ export default function VisorPdfScreen() {
               javaScriptEnabled
               setBuiltInZoomControls
               setDisplayZoomControls={false}
+              allowsLinkPreview={false}
               style={styles.webview}
             />
           ) : null}
@@ -120,20 +102,6 @@ export default function VisorPdfScreen() {
           )}
         </View>
       )}
-
-      {carga.datos && !fallo ? (
-        <View style={styles.barra}>
-          {mensajeAviso ? (
-            <FormAlert tono={aviso === 'guardado' ? 'exito' : 'error'} message={mensajeAviso} />
-          ) : null}
-          <Button
-            title={descargando ? 'Descargando…' : 'Descargar'}
-            icon={<Ionicons name="download-outline" size={20} color={colors.white} />}
-            disabled={descargando}
-            onPress={() => void descargar()}
-          />
-        </View>
-      ) : null}
     </SafeAreaView>
   );
 }
@@ -172,14 +140,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 10,
     backgroundColor: colors.surfaceMuted,
-  },
-  barra: {
-    gap: 10,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 8,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    backgroundColor: colors.background,
   },
 });
