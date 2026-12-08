@@ -42,6 +42,7 @@ export function WidgetEscuela({ nombre, ancho, alto, imagen }: Props) {
   const tamano = imagen ? tamanoContenido(ancho, alto, imagen) : { ancho, alto };
   return (
     <FlexWidget
+      clickAction="OPEN_APP"
       style={{
         height: 'match_parent',
         width: 'match_parent',
