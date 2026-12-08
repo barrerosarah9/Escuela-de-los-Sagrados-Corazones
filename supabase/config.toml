@@ -458,3 +458,8 @@ entrypoint = "./functions/enviar-push/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/procesar-avisos/index.ts"
+
+[functions.crear-transaccion]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/crear-transaccion/index.ts"
