@@ -2,11 +2,13 @@ import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { formatearPesos, MONTO_MAXIMO_PESOS, MONTO_MINIMO_PESOS } from './monto-donacion';
+import { obtenerPerfil } from './perfil';
 import { supabase } from './supabase';
 
 const URL_CHECKOUT = 'https://checkout.wompi.co/p/';
 const URL_RETORNO = 'https://escuelasagradoscorazones.com/pago/retorno';
 const RUTA_RESULTADO = 'donar/resultado';
+const PREFIJO_COLOMBIA = '+57';
 
 type TransaccionCreada = {
   referencia: string;
@@ -15,6 +17,10 @@ type TransaccionCreada = {
   expira_en: string;
   firma: string;
 };
+
+type DatosDonante = { nombre: string | null; correo: string | null; celular: string | null };
+
+const SIN_DATOS: DatosDonante = { nombre: null, correo: null, celular: null };
 
 type Mensaje = { titulo: string; mensaje: string };
 
@@ -75,10 +81,39 @@ async function codigoDeError(error: unknown): Promise<string | null> {
   }
 }
 
+function textoOpcional(valor: string | null | undefined): string | null {
+  const limpio = valor?.trim();
+  return limpio ? limpio : null;
+}
+
+export function celularColombiano(telefono: string | null | undefined): string | null {
+  const digitos = (telefono ?? '').replace(/\D/g, '');
+  const local = digitos.length === 12 && digitos.startsWith('57') ? digitos.slice(2) : digitos;
+  return /^3\d{9}$/.test(local) ? local : null;
+}
+
+async function datosDelDonante(): Promise<DatosDonante> {
+  try {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session) return SIN_DATOS;
+    const perfil = await obtenerPerfil(session.user.id);
+    return {
+      nombre: textoOpcional(perfil?.nombre),
+      correo: textoOpcional(perfil?.correo ?? session.user.email),
+      celular: celularColombiano(perfil?.telefono),
+    };
+  } catch {
+    return SIN_DATOS;
+  }
+}
+
 function construirUrlCheckout(
   transaccion: TransaccionCreada,
   llavePublica: string,
   redireccion: string,
+  donante: DatosDonante,
 ): string {
   const parametros: [string, string][] = [
     ['public-key', llavePublica],
@@ -89,6 +124,12 @@ function construirUrlCheckout(
     ['expiration-time', transaccion.expira_en],
     ['redirect-url', redireccion],
   ];
+  if (donante.correo) parametros.push(['customer-data:email', donante.correo]);
+  if (donante.nombre) parametros.push(['customer-data:full-name', donante.nombre]);
+  if (donante.celular) {
+    parametros.push(['customer-data:phone-number-prefix', PREFIJO_COLOMBIA]);
+    parametros.push(['customer-data:phone-number', donante.celular]);
+  }
   const consulta = parametros
     .map(([clave, valor]) => `${clave}=${encodeURIComponent(valor)}`)
     .join('&');
@@ -107,10 +148,13 @@ export async function abrirCheckoutDonacion(montoCentavos: number): Promise<Resu
     return { estado: 'error', ...PAGOS_NO_DISPONIBLES };
   }
 
-  const { data, error } = await supabase.functions.invoke<TransaccionCreada>('crear-transaccion', {
-    method: 'POST',
-    body: { monto_centavos: montoCentavos },
-  });
+  const [{ data, error }, donante] = await Promise.all([
+    supabase.functions.invoke<TransaccionCreada>('crear-transaccion', {
+      method: 'POST',
+      body: { monto_centavos: montoCentavos },
+    }),
+    datosDelDonante(),
+  ]);
 
   if (error || !data) {
     if (error instanceof FunctionsFetchError) {
@@ -125,7 +169,7 @@ export async function abrirCheckoutDonacion(montoCentavos: number): Promise<Resu
 
   try {
     const resultado = await WebBrowser.openAuthSessionAsync(
-      construirUrlCheckout(data, llavePublica, redireccion),
+      construirUrlCheckout(data, llavePublica, redireccion, donante),
       urlApp,
       { preferEphemeralSession: true },
     );
