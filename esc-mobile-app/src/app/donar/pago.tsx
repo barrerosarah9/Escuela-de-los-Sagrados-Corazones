@@ -69,6 +69,7 @@ const styles = StyleSheet.create({
   moneda: {
     fontFamily: fonts.sansBold,
     fontSize: 14,
+    letterSpacing: 0,
     color: colors.textSecondary,
   },
   etiqueta: {
